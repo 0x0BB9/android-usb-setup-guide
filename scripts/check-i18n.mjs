@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { getBrands, messages, resolveLocale, supportedLocales, translate } from '../dist/i18n.js';
-import { renderUsbSteps } from '../dist/guide.js';
+import { PINKY_DOWNLOAD_URL, renderUsbSteps, USB_STEP_COUNT } from '../dist/guide.js';
 
 const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
 const source = messages['zh-CN'];
@@ -32,9 +32,13 @@ for (const locale of supportedLocales) {
       if (original.path) assert.ok(item.path?.trim());
     }
     const html = renderUsbSteps(brand, [1, 2], locale);
-    assert.equal((html.match(/data-complete=/g) || []).length, 4);
+    assert.equal((html.match(/data-complete=/g) || []).length, USB_STEP_COUNT);
     assert.equal((html.match(/ checked/g) || []).length, 2);
     assert.ok(!/\{\w+\}|undefined/.test(html), `${locale}/${brand.id}: unresolved content`);
+    assert.ok(html.includes('id="step-5"'), `${locale}/${brand.id}: Pinky step missing`);
+    assert.ok(html.includes(`href="${PINKY_DOWNLOAD_URL}"`), `${locale}: official download missing`);
+    assert.equal((html.match(/class="pinky-platforms"/g) || []).length, 1);
+    assert.ok(html.includes('rel="noopener noreferrer"'));
     if (locale !== 'zh-CN') assert.ok(!/[\u3400-\u9fff]/.test(html), `${locale}/${brand.id}: untranslated Chinese`);
   }
 }
@@ -45,9 +49,9 @@ for (const [languages, expected] of [
 ]) assert.equal(resolveLocale('auto', languages), expected);
 for (const locale of supportedLocales) assert.equal(resolveLocale(locale, ['es-MX', 'en-US']), locale);
 assert.equal(resolveLocale('invalid', ['zh-CN']), 'zh-CN');
-assert.equal(translate('es', 'progress.count', { count: 3 }), '3 / 4 completados');
+assert.equal(translate('es', 'progress.count', { count: 3, total: USB_STEP_COUNT }), '3 / 5 completados');
 const template = await readFile(new URL('../index.template.html', import.meta.url), 'utf8');
 for (const [, key] of template.matchAll(/data-i18n(?:-aria-label)?="([^"]+)"/g)) {
   assert.ok(source[key], `Unknown template translation key: ${key}`);
 }
-console.log(`PASS: ${supportedLocales.length} locales, ${Object.keys(source).length} UI strings each, 8 brands × 4 steps, placeholders, and browser language matching`);
+console.log(`PASS: ${supportedLocales.length} locales, ${Object.keys(source).length} UI strings each, 8 brands × ${USB_STEP_COUNT} steps, official Pinky links, placeholders, and browser language matching`);

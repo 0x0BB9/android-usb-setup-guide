@@ -7,3 +7,5 @@ Sources: ui/brands.go, ui/addandroid.go, ui/addphone.go, cmd/pinky/locales/zh-Ha
 Changes: adapted native application setup instructions into a browser-based guide; added local completion tracking and USB troubleshooting. The guide covers USB only and is delivered as self-contained HTML. Added English and Spanish translations, browser language detection, and a saved language preference.
 This is an independent web implementation; it does not include Pinky or an ADB server.
 Original license: UPSTREAM-LICENSE
+
+Pinky installation and next-step instructions adapted from upstream README.md and README.zh-CN.md, checked 2026-12-08. The download link follows the official latest release; English and Spanish guide translations are provided by this project.

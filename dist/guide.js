@@ -1,6 +1,9 @@
 // Brand instructions are adapted from DIYgod/pinky; see NOTICE.
 import { translate } from './i18n.js';
 
+export const USB_STEP_COUNT = 5;
+export const PINKY_DOWNLOAD_URL = 'https://github.com/DIYgod/pinky/releases/latest';
+
 export const icons = {
   language: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18Z"/>',
   chevron: '<path d="m7 10 5 5 5-5"/>',
@@ -24,6 +27,27 @@ export function menuPath(path, tap = '', locale = 'zh-CN') {
 export function renderBrandOptions(brands, selectedId) {
   return brands.map(brand => `<button type="button" class="brand-option" role="radio" aria-checked="${brand.id === selectedId}" data-brand="${brand.id}" tabindex="${brand.id === selectedId ? '0' : '-1'}">${escapeHtml(brand.name)}<span class="brand-check">${icon('check')}</span></button>`).join('');
 }
+export function renderPinkySetup(locale = 'zh-CN') {
+  const text = key => escapeHtml(translate(locale, key));
+  const docsUrl = locale === 'zh-CN'
+    ? 'https://github.com/DIYgod/pinky/blob/main/README.zh-CN.md#开始使用'
+    : 'https://github.com/DIYgod/pinky#get-started';
+  return `<p>${text('step.5.body')}</p>
+    <div class="pinky-download-card">
+      <h4>${text('pinky.downloadTitle')}</h4><p>${text('pinky.downloadBody')}</p>
+      <a class="pinky-download-link" href="${PINKY_DOWNLOAD_URL}" target="_blank" rel="noopener noreferrer">${icon('github')}${text('pinky.download')}</a>
+      <dl class="pinky-platforms">${[['mac', 'macOS'], ['windows', 'Windows'], ['linux', 'Linux']].map(([key, label]) => `<div><dt>${label}</dt><dd>${text(`pinky.${key}`)}</dd></div>`).join('')}</dl>
+    </div>
+    <p class="small-note">${text('pinky.uiNote')}</p>
+    <ol class="pinky-followup">${['connect', 'phone', 'check'].map(key => `<li><h4>${text(`pinky.${key}Title`)}</h4><p>${text(`pinky.${key}Body`)}</p></li>`).join('')}</ol>
+    <h4 class="pinky-next-title">${text('pinky.nextTitle')}</h4>
+    <div class="pinky-choices">
+      <details open><summary>${text('pinky.builtinTitle')}</summary><p>${text('pinky.builtinBody')}</p><p>${text('pinky.builtinTry')}</p><blockquote class="pinky-task">${text('pinky.example')}</blockquote></details>
+      <details><summary>${text('pinky.agentTitle')}</summary><p>${text('pinky.agentBody')}</p><blockquote class="pinky-task">${text('pinky.example')}</blockquote></details>
+    </div>
+    <p class="small-note">${text('pinky.keepOpen')}</p>
+    <a class="resource-link" href="${docsUrl}" target="_blank" rel="noopener noreferrer">${text('pinky.docs')}</a>`;
+}
 export function renderUsbSteps(brand, completed = [], locale = 'zh-CN') {
   const t = (key, values) => translate(locale, key, values);
   const text = (key, values) => escapeHtml(t(key, values));
@@ -36,5 +60,6 @@ export function renderUsbSteps(brand, completed = [], locale = 'zh-CN') {
   return step(1, t('step.1.title'), `${path(brand.about, brand.tap)}<p>${text('step.1.body', { tap: brand.tap })}</p>${note(brand.aboutNote)}`, t('step.1.confirm'))
     + step(2, t('step.2.title'), `${path(brand.dev)}<div class="switch-list">${switches}</div>${note(brand.note)}`, t('step.2.confirm'))
     + step(3, t('step.3.title'), `<p>${text('step.3.body', { allow: brand.allow })}</p><div class="authorization" role="img" aria-label="${text('authorization.label', { allow: brand.allow })}"><div class="preview-label">${text('authorization.caption')}</div><h4>${text('authorization.title')}</h4><div class="sketch-lines"><span></span><span></span></div><div class="sketch-checkbox"><span class="sketch-check">${icon('check')}</span>${escapeHtml(brand.always)}</div><div class="sketch-actions"><span>${text('authorization.cancel')}</span><span class="sketch-allow">${escapeHtml(brand.allow)}</span></div></div><button class="inline-help" data-help="prompt">${text('step.3.help')}</button>`, t('step.3.confirm'))
-    + step(4, t('step.4.title'), `<p>${text('step.4.body')}</p><div class="check-list">${checks.map((value, index) => `<div class="check-item ${done.has(index + 1) ? 'ready' : ''}">${icon(done.has(index + 1) ? 'check' : 'phone')}<span>${escapeHtml(value)}</span></div>`).join('')}</div><p class="small-note">${text('step.4.note')}</p>`, t('step.4.confirm'));
+    + step(4, t('step.4.title'), `<p>${text('step.4.body')}</p><div class="check-list">${checks.map((value, index) => `<div class="check-item ${done.has(index + 1) ? 'ready' : ''}">${icon(done.has(index + 1) ? 'check' : 'phone')}<span>${escapeHtml(value)}</span></div>`).join('')}</div><p class="small-note">${text('step.4.note')}</p>`, t('step.4.confirm'))
+    + step(5, t('step.5.title'), renderPinkySetup(locale), t('step.5.confirm'));
 }
