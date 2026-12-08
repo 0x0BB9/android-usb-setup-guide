@@ -31,44 +31,86 @@
 .sidebar-steps>span{font-size:12px;color:#9690a3;margin-bottom:10px}
 .sidebar-steps a{display:flex;align-items:center;gap:10px;font-size:13px;color:#81778e;padding:8px 0}
 .sidebar-steps a:hover{color:var(--accent)}
-.sidebar-steps a span{display:flex;align-items:center;justify-content:center;width:19px;height:19px;border:1px solid #dcd6e7;border-radius:50%;font-size:10px;color:#a096b1}
+.sidebar-steps a>span:first-child{display:flex;align-items:center;justify-content:center;width:19px;height:19px;border:1px solid #dcd6e7;border-radius:50%;font-size:10px;color:#a096b1;flex-shrink:0}
 .static-notice{margin:22px 30px 0;padding:12px 14px;background:#f4f1ff;border-radius:8px;color:#786a94;font-size:13px;line-height:1.8}
 .interactive .static-notice{display:none}
 html:not(.interactive) .step-confirm,html:not(.interactive) #reset-progress,html:not(.interactive) #help-button,html:not(.interactive) .inline-help{display:none}
 @media(max-width:760px){.sidebar-steps{display:none}.nav-list{margin-top:16px}.nav-item.active{justify-content:flex-start;width:max-content;padding:10px 14px}.static-notice{margin:18px 20px 0}.sidebar-bottom .nav-item{justify-content:flex-start}}
+
+/* Language preferences stay accessible in the desktop header and mobile masthead. */
+select{font:inherit;color:inherit}
+select:focus-visible{outline:3px solid #b1a9ff;outline-offset:4px}
+.sidebar-header{min-width:0}
+.wordmark>span:last-child{min-width:0}
+.topbar{gap:18px}
+.topbar-actions{display:flex;align-items:center;gap:22px;flex-shrink:0}
+.language-control{position:relative;display:inline-flex;align-items:center;gap:8px;padding-left:10px;color:#756c88;border:1px solid #e3deee;border-radius:8px;background:#fff;max-width:220px}
+.language-control>span:first-child svg{width:16px;height:16px}
+.language-control select{appearance:none;min-width:0;max-width:100%;font-size:13px;line-height:1.4;border:0;background:transparent;padding:9px 29px 9px 0;cursor:pointer;border-radius:7px}
+.language-control .select-chevron{position:absolute;right:9px;pointer-events:none}
+.select-chevron svg{width:13px;height:13px}
+.mobile-language{display:none}
+.sidebar-steps a{line-height:1.5}
+.source-link span[data-i18n]{min-width:0}
+.menu-chip{max-width:100%;overflow-wrap:anywhere}
+.step-confirm{align-items:flex-start;line-height:1.6}
+.step-confirm input{flex-shrink:0;margin-top:4px}
+.guide-footer{flex-wrap:wrap}
+.guide-footer>span{min-width:0;line-height:1.5}
+.brand-section .section-label h3{line-height:1.5}
+@media(max-width:1250px){.topbar-label{display:none}}
+@media(max-width:760px){
+  .sidebar-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .mobile-language{display:inline-flex;margin-left:auto;max-width:100%}
+  .language-control select{font-size:13px}
+  .page-intro>div:first-child{min-width:0}
+  .card-heading{flex-wrap:wrap}
+  .card-heading>div:nth-child(2){flex:1;min-width:0}
+  .card-heading p{line-height:1.6}
+  .time-badge{margin-left:auto}
+  .progress-section>div:first-child{gap:12px;line-height:1.5}
+  #progress-count{flex-shrink:0}
+  .sketch-checkbox{line-height:1.6}
+  .sketch-check{flex-shrink:0}
+  .guide-footer>span{font-size:11px;flex:1;min-width:160px}
+  .text-button{font-size:11px}
+}
 </style>
   </head>
   <body>
-    <a class="skip-link" href="#main">跳转到设置指南</a>
+    <a class="skip-link" href="#main" data-i18n="skip">跳转到设置指南</a>
     <div class="app-shell">
-      <aside class="sidebar" aria-label="指南导航">
-        <a class="wordmark" href="#main" aria-label="手机设置指南首页"><span class="logo" data-icon="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg></span><span>手机设置指南<span class="wordmark-sub">ANDROID SETUP</span></span></a>
-        <div class="nav-group-label">开始连接</div>
-        <nav class="nav-list" aria-label="USB 连接指南">
-          <a class="nav-item active" href="#main" aria-current="page"><span data-icon="usb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m0 0-3 3m3-3 3 3M12 16l-5-4V9m5 4 5-4V6"/><circle cx="7" cy="7" r="1.5"/><rect x="15.5" y="3" width="3" height="3" rx=".4"/><circle cx="12" cy="20" r="1.5"/></svg></span>USB 数据线<span class="nav-tag">设置指南</span></a>
+      <aside class="sidebar" aria-label="指南导航" data-i18n-aria-label="nav.label">
+        <div class="sidebar-header">
+          <a class="wordmark" href="#main" aria-label="手机设置指南首页" data-i18n-aria-label="nav.home"><span class="logo" data-icon="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg></span><span><span data-i18n="nav.brand">手机设置指南</span><span class="wordmark-sub">ANDROID SETUP</span></span></a>
+          <label class="language-control mobile-language"><span data-icon="language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18Z"/></svg></span><select data-language-select aria-label="页面语言" data-i18n-aria-label="language.label" disabled><option value="auto" data-i18n="language.auto">跟随浏览器</option><option value="zh-CN" lang="zh-CN">简体中文</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select><span class="select-chevron" data-icon="chevron"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></span></label>
+        </div>
+        <div class="nav-group-label" data-i18n="nav.start">开始连接</div>
+        <nav class="nav-list" aria-label="USB 连接指南" data-i18n-aria-label="breadcrumb.guide">
+          <a class="nav-item active" href="#main" aria-current="page"><span data-icon="usb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m0 0-3 3m3-3 3 3M12 16l-5-4V9m5 4 5-4V6"/><circle cx="7" cy="7" r="1.5"/><rect x="15.5" y="3" width="3" height="3" rx=".4"/><circle cx="12" cy="20" r="1.5"/></svg></span><span data-i18n="nav.usb">USB 数据线</span><span class="nav-tag" data-i18n="nav.guide">设置指南</span></a>
         </nav>
-        <div class="sidebar-steps"><span>设置步骤</span><a href="#step-1"><span>1</span>开发者选项</a><a href="#step-2"><span>2</span>USB 调试</a><a href="#step-3"><span>3</span>连接与授权</a><a href="#step-4"><span>4</span>检查设置</a></div>
-        <div class="sidebar-note"><span class="note-icon" data-icon="spark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg></span><strong>跟着手机，一步一步来</strong><p>选择你的品牌，我们会显示对应的菜单和设置。</p></div>
-        <div class="sidebar-bottom"><button class="nav-item" id="help-button"><span data-icon="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2l-1.5 1v1m0 3h.01"/></svg></span>遇到问题</button><a class="source-link" href="https://github.com/DIYgod/pinky" target="_blank" rel="noopener noreferrer"><span data-icon="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1 .1-1.5-.5-2 3.5-.4 6.5-1.7 6.5-6A4.8 4.8 0 0 0 19.5 6c.1-1 .1-2.5-.5-3-2 0-3.5 1-4 1a14 14 0 0 0-6 0c-.5 0-2-1-4-1-.6.5-.6 2-.5 3A4.8 4.8 0 0 0 3 10c0 4.3 3 5.6 6.5 6-.6.5-.5 1-.5 2v4"/></svg></span>指南内容源自 Pinky<span class="external-mark">↗</span></a><div class="version">独立网页实现 · 开源内容改编</div></div>
+        <div class="sidebar-steps"><span data-i18n="nav.steps">设置步骤</span><a href="#step-1"><span>1</span><span data-i18n="nav.developer">开发者选项</span></a><a href="#step-2"><span>2</span><span data-i18n="nav.debugging">USB 调试</span></a><a href="#step-3"><span>3</span><span data-i18n="nav.connect">连接与授权</span></a><a href="#step-4"><span>4</span><span data-i18n="nav.check">检查设置</span></a></div>
+        <div class="sidebar-note"><span class="note-icon" data-icon="spark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/></svg></span><strong data-i18n="nav.noteTitle">跟着手机，一步一步来</strong><p data-i18n="nav.noteBody">选择你的品牌，我们会显示对应的菜单和设置。</p></div>
+        <div class="sidebar-bottom"><button class="nav-item" id="help-button"><span data-icon="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2l-1.5 1v1m0 3h.01"/></svg></span><span data-i18n="nav.help">遇到问题</span></button><a class="source-link" href="https://github.com/DIYgod/pinky" target="_blank" rel="noopener noreferrer"><span data-icon="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1 .1-1.5-.5-2 3.5-.4 6.5-1.7 6.5-6A4.8 4.8 0 0 0 19.5 6c.1-1 .1-2.5-.5-3-2 0-3.5 1-4 1a14 14 0 0 0-6 0c-.5 0-2-1-4-1-.6.5-.6 2-.5 3A4.8 4.8 0 0 0 3 10c0 4.3 3 5.6 6.5 6-.6.5-.5 1-.5 2v4"/></svg></span><span data-i18n="nav.source">指南内容源自 Pinky</span><span class="external-mark">↗</span></a><div class="version" data-i18n="nav.version">独立网页实现 · 开源内容改编</div></div>
       </aside>
       <div class="workspace">
-        <header class="topbar"><div class="breadcrumb"><span data-icon="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg></span><span>手机</span><span class="crumb-divider">/</span><strong>USB 连接指南</strong></div><span class="topbar-label">一根数据线，开始连接</span></header>
+        <header class="topbar"><div class="breadcrumb"><span data-icon="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg></span><span data-i18n="breadcrumb.phone">手机</span><span class="crumb-divider">/</span><strong data-i18n="breadcrumb.guide">USB 连接指南</strong></div><div class="topbar-actions"><span class="topbar-label" data-i18n="topbar.tagline">一根数据线，开始连接</span><label class="language-control"><span data-icon="language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18Z"/></svg></span><select data-language-select aria-label="页面语言" data-i18n-aria-label="language.label" disabled><option value="auto" data-i18n="language.auto">跟随浏览器</option><option value="zh-CN" lang="zh-CN">简体中文</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select><span class="select-chevron" data-icon="chevron"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></span></label></div></header>
         <main id="main" tabindex="-1">
-          <div class="page-intro"><div><span class="eyebrow">LET’S GET CONNECTED</span><h1>连接你的 Android 手机</h1><p>选择品牌，跟着手机上的设置一步步操作。</p></div><div class="android-badge"><span data-icon="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0H4Zm2-7L4 2m14 3 2-3"/><circle cx="8.5" cy="8.5" r=".5"/><circle cx="15.5" cy="8.5" r=".5"/><path d="M4 15h16v4H4zM8 19v3m8-3v3"/></svg></span>Android 10+</div></div>
-          <section class="guide-card" aria-label="Android 手机连接指南">
-            <div class="card-heading"><div class="card-heading-icon" id="method-icon" data-icon="usb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m0 0-3 3m3-3 3 3M12 16l-5-4V9m5 4 5-4V6"/><circle cx="7" cy="7" r="1.5"/><rect x="15.5" y="3" width="3" height="3" rx=".4"/><circle cx="12" cy="20" r="1.5"/></svg></div><div><h2 id="method-title">通过 USB 连接</h2><p id="method-description">准备一根支持数据传输的 USB 线。</p></div><span class="time-badge" id="method-badge">约 3 分钟</span></div>
-            <div class="brand-section"><div class="section-label"><h3>你的手机是什么品牌？</h3><span id="system-label">One UI</span></div><div class="brand-picker" id="brand-picker" role="radiogroup" aria-label="手机品牌"><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="xiaomi" tabindex="-1">小米 · Redmi · POCO<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="oppo" tabindex="-1">OPPO · 一加 · 真我<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="vivo" tabindex="-1">vivo · iQOO<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="honor" tabindex="-1">荣耀<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="huawei" tabindex="-1">华为<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="true" data-brand="samsung" tabindex="0">三星<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="pixel" tabindex="-1">Google Pixel<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="other" tabindex="-1">其他<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button></div><p class="muted brand-note">不同机型和系统版本的菜单名称可能不同，请以手机上的实际名称为准。</p></div>
-            <div class="progress-section"><div><span id="progress-label" role="status">设置进度</span><span id="progress-count">0 / 4 已完成</span></div><div class="progress-track" role="progressbar" aria-label="设置进度" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><div id="progress-fill"></div></div></div>
-            <div class="static-notice" role="status">当前显示三星的 USB 设置步骤。若品牌切换没有响应，请在浏览器中打开本文件并允许 JavaScript。</div>
+          <div class="page-intro"><div><span class="eyebrow" data-i18n="intro.eyebrow">LET’S GET CONNECTED</span><h1 data-i18n="intro.title">连接你的 Android 手机</h1><p data-i18n="intro.body">选择品牌，跟着手机上的设置一步步操作。</p></div><div class="android-badge"><span data-icon="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0H4Zm2-7L4 2m14 3 2-3"/><circle cx="8.5" cy="8.5" r=".5"/><circle cx="15.5" cy="8.5" r=".5"/><path d="M4 15h16v4H4zM8 19v3m8-3v3"/></svg></span>Android 10+</div></div>
+          <section class="guide-card" aria-label="Android 手机连接指南" data-i18n-aria-label="card.label">
+            <div class="card-heading"><div class="card-heading-icon" id="method-icon" data-icon="usb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m0 0-3 3m3-3 3 3M12 16l-5-4V9m5 4 5-4V6"/><circle cx="7" cy="7" r="1.5"/><rect x="15.5" y="3" width="3" height="3" rx=".4"/><circle cx="12" cy="20" r="1.5"/></svg></div><div><h2 id="method-title" data-i18n="card.title">通过 USB 连接</h2><p id="method-description" data-i18n="card.body">准备一根支持数据传输的 USB 线。</p></div><span class="time-badge" id="method-badge" data-i18n="card.time">约 3 分钟</span></div>
+            <div class="brand-section"><div class="section-label"><h3 data-i18n="brand.title">你的手机是什么品牌？</h3><span id="system-label">One UI</span></div><div class="brand-picker" id="brand-picker" role="radiogroup" aria-label="手机品牌" data-i18n-aria-label="brand.label"><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="xiaomi" tabindex="-1">小米 · Redmi · POCO<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="oppo" tabindex="-1">OPPO · 一加 · 真我<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="vivo" tabindex="-1">vivo · iQOO<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="honor" tabindex="-1">荣耀<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="huawei" tabindex="-1">华为<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="true" data-brand="samsung" tabindex="0">三星<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="pixel" tabindex="-1">Google Pixel<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button><button type="button" class="brand-option" role="radio" aria-checked="false" data-brand="other" tabindex="-1">其他<span class="brand-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></button></div><p class="muted brand-note" data-i18n="brand.note">不同机型和系统版本的菜单名称可能不同，请以手机上的实际名称为准。</p></div>
+            <div class="progress-section"><div><span id="progress-label" role="status">设置进度</span><span id="progress-count">0 / 4 已完成</span></div><div class="progress-track" role="progressbar" aria-label="设置进度" data-i18n-aria-label="progress.title" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><div id="progress-fill"></div></div></div>
+            <div class="static-notice" role="status" data-i18n="fallback">当前显示三星的 USB 设置步骤。若品牌切换没有响应，请在浏览器中打开本文件并允许 JavaScript。</div>
             <div id="steps" class="steps"><section class="step " id="step-1" aria-labelledby="step-title-1"><div class="step-number" aria-hidden="true">1</div><div class="step-title"><h3 id="step-title-1">打开开发者选项</h3></div><div class="step-body"><div class="menu-path" aria-label="设置，然后关于手机，然后软件信息，然后编译编号 ×7"><span class="menu-chip ">设置</span><span class="menu-chevron" aria-hidden="true">›</span><span class="menu-chip ">关于手机</span><span class="menu-chevron" aria-hidden="true">›</span><span class="menu-chip ">软件信息</span><span class="menu-chevron" aria-hidden="true">›</span><span class="menu-chip tap">编译编号 ×7</span></div><p>连续点按“编译编号”7 次，直到提示已进入开发者模式。如果要求输入锁屏密码，请输入。</p></div><label class="step-confirm"><input type="checkbox" data-complete="1" /><span>开发者选项已开启</span></label></section><section class="step " id="step-2" aria-labelledby="step-title-2"><div class="step-number" aria-hidden="true">2</div><div class="step-title"><h3 id="step-title-2">打开 USB 调试</h3></div><div class="step-body"><div class="menu-path" aria-label="设置，然后开发者选项"><span class="menu-chip ">设置</span><span class="menu-chevron" aria-hidden="true">›</span><span class="menu-chip ">开发者选项</span></div><div class="switch-list"><div class="switch-row"><span class="switch-illustration off" aria-hidden="true"></span><div class="switch-content"><strong>关闭“自动拦截程序”</strong><div class="menu-path" aria-label="设置，然后安全与隐私，然后自动拦截程序"><span class="menu-chip ">设置</span><span class="menu-chevron" aria-hidden="true">›</span><span class="menu-chip ">安全与隐私</span><span class="menu-chevron" aria-hidden="true">›</span><span class="menu-chip ">自动拦截程序</span></div><p>请先关闭它：“自动拦截程序”开着时，“USB 调试”会保持关闭并变灰。关闭时手机可能要求验证指纹或锁屏密码。</p></div></div><div class="switch-row"><span class="switch-illustration " aria-hidden="true"></span><div class="switch-content"><strong>开启“USB 调试”</strong></div></div></div><p class="small-note">“开发者选项”在“设置”列表的最下方，部分机型在“常规管理”里。</p></div><label class="step-confirm"><input type="checkbox" data-complete="2" /><span>上述开关已在手机上设置好</span></label></section><section class="step " id="step-3" aria-labelledby="step-title-3"><div class="step-number" aria-hidden="true">3</div><div class="step-title"><h3 id="step-title-3">连接手机，并允许这台电脑调试</h3></div><div class="step-body"><p>用支持数据传输的 USB 线把手机连到电脑。解锁手机，弹出提示时勾选复选框，再点按“允许”。</p><div class="authorization" role="img" aria-label="手机授权弹窗示意：允许 USB 调试，勾选始终允许后点按允许"><div class="preview-label">手机上显示的提示 · 示意</div><h4>允许 USB 调试吗？</h4><div class="sketch-lines"><span></span><span></span></div><div class="sketch-checkbox"><span class="sketch-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>一律允许使用这台计算机进行调试</div><div class="sketch-actions"><span>取消</span><span class="sketch-allow">允许</span></div></div><button class="inline-help" data-help="prompt">手机没有弹出这个提示？</button></div><label class="step-confirm"><input type="checkbox" data-complete="3" /><span>我已在手机上允许这台电脑调试</span></label></section><section class="step " id="step-4" aria-labelledby="step-title-4"><div class="step-number" aria-hidden="true">4</div><div class="step-title"><h3 id="step-title-4">检查 USB 设置</h3></div><div class="step-body"><p>核对下面的设置，再回到电脑上的调试工具或设备管理工具，确认手机可以正常使用。</p><div class="check-list"><div class="check-item "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg><span>已开启开发者选项</span></div><div class="check-item "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg><span>已设置 USB 调试及品牌所需开关</span></div><div class="check-item "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg><span>已连接数据线并允许电脑调试</span></div></div><p class="small-note">勾选步骤仅记录你已完成的设置，实际连接状态以调试工具为准。</p></div><label class="step-confirm"><input type="checkbox" data-complete="4" /><span>我已确认 USB 设置完成</span></label></section></div>
-            <div id="completion" class="completion" hidden><strong>USB 设置已完成</strong>已记录你的设置进度。接下来，请在电脑上的调试工具中确认手机可以使用。</div>
-            <div class="guide-footer"><span><span data-icon="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span>进度仅保存在当前浏览器</span><button id="reset-progress" class="text-button">重置进度</button></div>
+            <div id="completion" class="completion" hidden><strong data-i18n="progress.done">USB 设置已完成</strong><span data-i18n="completion.body">已记录你的设置进度。接下来，请在电脑上的调试工具中确认手机可以使用。</span></div>
+            <div class="guide-footer"><span><span data-icon="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span><span data-i18n="footer.saved">进度仅保存在当前浏览器</span></span><button id="reset-progress" class="text-button" data-i18n="footer.reset">重置进度</button></div>
           </section>
-          <p class="page-footnote">无需连接手机即可查看指南。勾选步骤仅记录手动设置进度。<a href="https://github.com/DIYgod/pinky/blob/main/ui/brands.go" target="_blank" rel="noopener noreferrer">查看原始指南</a> · <a href="./UPSTREAM-LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a></p>
+          <p class="page-footnote"><span data-i18n="footnote.body">无需连接手机即可查看指南。勾选步骤仅记录手动设置进度。</span><a href="https://github.com/DIYgod/pinky/blob/main/ui/brands.go" target="_blank" rel="noopener noreferrer" data-i18n="footnote.source">查看原始指南</a> · <a href="./UPSTREAM-LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a></p>
         </main>
       </div>
     </div>
-    <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><div class="help-icon" data-icon="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2l-1.5 1v1m0 3h.01"/></svg></div><button id="close-help" class="icon-button" aria-label="关闭排障提示">×</button></div><h2 id="help-title">USB 连接遇到问题？</h2><p class="dialog-description">从这些最常见的情况开始排查。</p><div id="help-content"></div><button class="primary-button" id="help-done">知道了</button></dialog>
+    <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><div class="help-icon" data-icon="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2l-1.5 1v1m0 3h.01"/></svg></div><button id="close-help" class="icon-button" aria-label="关闭排障提示" data-i18n-aria-label="help.close">×</button></div><h2 id="help-title" data-i18n="help.title">USB 连接遇到问题？</h2><p class="dialog-description" data-i18n="help.body">从这些最常见的情况开始排查。</p><div id="help-content"></div><button class="primary-button" id="help-done" data-i18n="help.done">知道了</button></dialog>
     <div class="toast" id="toast" role="status" hidden></div>
     <script>(() => {
 'use strict';
@@ -278,8 +320,345 @@ const brands = [
   }
 ];
 
+// Translated from the Pinky-derived Chinese guide. See ../NOTICE.
+const brandsEn = [
+  {
+    id: 'xiaomi', name: 'Xiaomi · Redmi · POCO', system: 'HyperOS / MIUI',
+    about: 'Settings › My device › Detailed info and specs', tap: 'OS version',
+    aboutNote: 'On MIUI, tap “MIUI version” under “My device › All specs”. On international versions, look under “Settings › About phone”.',
+    dev: 'Settings › Additional settings › Developer options',
+    note: 'The two additional switches require online verification by Xiaomi. Keep the phone online; a SIM card may also be required. You do not need to turn off “System optimization”.',
+    always: 'Always allow from this computer', allow: 'Allow',
+    switches: [
+      { name: 'USB debugging', off: false },
+      { name: 'USB debugging (Security settings)', off: false, why: 'Allows Pinky to tap, type, and open Pinky on the phone. The phone shows three warning screens, each with a 5-second wait. Restart the phone after enabling this setting for it to take effect.' },
+      { name: 'Install via USB', off: false, why: 'Allows Pinky to install Pinky on the phone. Sign in to your Xiaomi account first. For each installation, tap “Continue installation” on the phone within 10 seconds.' },
+    ],
+  },
+  {
+    id: 'oppo', name: 'OPPO · OnePlus · realme', system: 'ColorOS / OxygenOS / realme UI',
+    about: 'Settings › About device › Version', tap: 'Build number',
+    aboutNote: 'On older versions, look under “Settings › About phone › Version”.',
+    dev: 'Settings › System & updates › Developer options',
+    note: 'On ColorOS 13 and 14, “Developer options” is at the bottom of “Settings › Additional settings”. You can also search in Settings. If asked what to use USB for, select “File transfer”.',
+    always: 'Always allow from this computer', allow: 'Allow',
+    switches: [
+      { name: 'USB debugging', off: false },
+      { name: 'Disable permission monitoring', off: false, why: 'Allows Pinky to open Pinky on the phone. Find it at the bottom of Developer options, enable it, then restart the phone. From ColorOS 16, this option is absent in Chinese: temporarily switch the phone to English, enable “Disable system optimization”, tap “Turn on anyway”, then switch back. The setting stays enabled.' },
+    ],
+  },
+  {
+    id: 'vivo', name: 'vivo · iQOO', system: 'OriginOS / Funtouch OS',
+    about: 'Settings › About phone › Software information', tap: 'Software version',
+    aboutNote: 'On OriginOS 3, look under “Settings › System management › About phone › Software information”. You can also enter *#*#7777#*#* in the dialer to open Developer options.',
+    dev: 'Settings › System management & upgrade › Developer options',
+    note: 'A persistent notification appears while Developer options is enabled. Do not tap it: doing so exits developer mode. Confirm the installation on the phone when Pinky installs its phone app.',
+    always: 'Always allow from this computer', allow: 'Allow',
+    switches: [{ name: 'USB debugging', off: false }],
+  },
+  {
+    id: 'honor', name: 'HONOR', system: 'MagicOS',
+    about: 'Settings › About phone', tap: 'Build number',
+    aboutNote: 'Only the device owner can enable Developer options. It is unavailable to secondary users and in PrivateSpace.',
+    dev: 'Settings › System & updates › Developer options',
+    note: 'If asked what to use USB for, select “Transfer files”.',
+    always: 'Always allow from this computer', allow: 'OK',
+    switches: [
+      { name: 'Allow ADB debugging in charge only mode', off: false, why: 'Enable this first. Otherwise, HONOR phones may turn off USB debugging after a while or when the cable is unplugged.' },
+      { name: 'USB debugging', off: false },
+    ],
+  },
+  {
+    id: 'huawei', name: 'HUAWEI', system: 'HarmonyOS / EMUI',
+    about: 'Settings › About phone', tap: 'HarmonyOS version',
+    aboutNote: 'On EMUI, tap “Build number”. HarmonyOS 5 and later (HarmonyOS NEXT) do not include Android or Android USB debugging, so Pinky cannot be used. Only the device owner can enable Developer options; it is unavailable to secondary users, in PrivateSpace, and in student mode.',
+    dev: 'Settings › System & updates › Developer options',
+    note: 'If asked what to use USB for, select “Transfer files”. If installation is blocked, turn off “Enhanced protection” under “Settings › System & updates › Pure mode”.',
+    always: 'Always allow from this computer', allow: 'OK',
+    switches: [
+      { name: 'Allow ADB debugging in charge only mode', off: false, why: 'Enable this first. HUAWEI requires it alongside USB debugging; otherwise, USB debugging may be unavailable or turn off automatically.' },
+      { name: 'USB debugging', off: false },
+      { name: 'Monitor apps installed by ADB', off: true, why: 'When enabled, every installation requires confirmation on the phone.' },
+    ],
+  },
+  {
+    id: 'samsung', name: 'Samsung', system: 'One UI',
+    about: 'Settings › About phone › Software information', tap: 'Build number', aboutNote: '',
+    dev: 'Settings › Developer options',
+    note: '“Developer options” is at the bottom of Settings. On some models, look under “General management”.',
+    always: 'Always allow from this computer', allow: 'Allow',
+    switches: [
+      { name: 'Auto Blocker', off: true, path: 'Settings › Security and privacy › Auto Blocker', why: 'Turn this off first. While Auto Blocker is on, USB debugging stays off and grayed out. The phone may ask for your fingerprint or screen lock password.' },
+      { name: 'USB debugging', off: false },
+    ],
+  },
+  {
+    id: 'pixel', name: 'Google Pixel', system: 'Stock Android',
+    about: 'Settings › About phone', tap: 'Build number',
+    aboutNote: 'The name of “About phone” may differ across Android versions and languages.',
+    dev: 'Settings › System › Developer options', note: '',
+    always: 'Always allow from this computer', allow: 'Allow',
+    switches: [{ name: 'USB debugging', off: false }],
+  },
+  {
+    id: 'other', name: 'Other', system: 'Android',
+    about: 'Settings › About phone', tap: 'Build number',
+    aboutNote: 'On some phones, look under “About phone › Software information”. Menu names may vary by Android version and language.',
+    dev: 'Settings › System › Developer options',
+    note: 'If Developer options is not there, search for it in Settings.',
+    always: 'Always allow from this computer', allow: 'Allow',
+    switches: [{ name: 'USB debugging', off: false }],
+  },
+];
+
+// Translated from the Pinky-derived Chinese guide. See ../NOTICE.
+const brandsEs = [
+  {
+    id: 'xiaomi', name: 'Xiaomi · Redmi · POCO', system: 'HyperOS / MIUI',
+    about: 'Ajustes › Mi dispositivo › Información detallada y especificaciones', tap: 'Versión del SO',
+    aboutNote: 'En MIUI, toca «Versión de MIUI» en «Mi dispositivo › Todas las especificaciones». En las versiones internacionales, busca en «Ajustes › Sobre el teléfono».',
+    dev: 'Ajustes › Ajustes adicionales › Opciones de desarrollador',
+    note: 'Los dos interruptores adicionales requieren verificación en línea de Xiaomi. Mantén el teléfono conectado a Internet; también puede ser necesaria una tarjeta SIM. No hace falta desactivar «Optimización del sistema».',
+    always: 'Permitir siempre desde este ordenador', allow: 'Permitir',
+    switches: [
+      { name: 'Depuración por USB', off: false },
+      { name: 'Depuración por USB (ajustes de seguridad)', off: false, why: 'Permite que Pinky toque la pantalla, escriba y abra Pinky en el teléfono. Aparecen tres pantallas de advertencia, cada una con una espera de 5 segundos. Reinicia el teléfono después de activar esta opción para que surta efecto.' },
+      { name: 'Instalar vía USB', off: false, why: 'Permite que Pinky instale su aplicación en el teléfono. Primero inicia sesión en tu cuenta de Xiaomi. En cada instalación, toca «Continuar instalación» en el teléfono en un plazo de 10 segundos.' },
+    ],
+  },
+  {
+    id: 'oppo', name: 'OPPO · OnePlus · realme', system: 'ColorOS / OxygenOS / realme UI',
+    about: 'Ajustes › Acerca del dispositivo › Versión', tap: 'Número de compilación',
+    aboutNote: 'En versiones anteriores, busca en «Ajustes › Acerca del teléfono › Versión».',
+    dev: 'Ajustes › Sistema y actualizaciones › Opciones de desarrollador',
+    note: 'En ColorOS 13 y 14, «Opciones de desarrollador» está al final de «Ajustes › Ajustes adicionales». También puedes usar la búsqueda de Ajustes. Si se pregunta para qué usar el USB, elige «Transferencia de archivos».',
+    always: 'Permitir siempre desde este ordenador', allow: 'Permitir',
+    switches: [
+      { name: 'Depuración por USB', off: false },
+      { name: 'Desactivar supervisión de permisos', off: false, why: 'Permite que Pinky abra su aplicación en el teléfono. Está al final de las opciones de desarrollador: actívala y reinicia el teléfono. Desde ColorOS 16, esta opción no aparece en chino. Cambia temporalmente el idioma del teléfono a inglés, activa «Disable system optimization», toca «Turn on anyway» y vuelve al idioma anterior. La opción seguirá activada.' },
+    ],
+  },
+  {
+    id: 'vivo', name: 'vivo · iQOO', system: 'OriginOS / Funtouch OS',
+    about: 'Ajustes › Acerca del teléfono › Información del software', tap: 'Versión del software',
+    aboutNote: 'En OriginOS 3, busca en «Ajustes › Administración del sistema › Acerca del teléfono › Información del software». También puedes marcar *#*#7777#*#* para abrir las opciones de desarrollador.',
+    dev: 'Ajustes › Administración y actualización del sistema › Opciones de desarrollador',
+    note: 'Mientras las opciones de desarrollador estén activadas, aparece una notificación permanente. No la toques: hacerlo desactiva el modo de desarrollador. Confirma la instalación en el teléfono cuando Pinky instale su aplicación.',
+    always: 'Permitir siempre desde este ordenador', allow: 'Permitir',
+    switches: [{ name: 'Depuración por USB', off: false }],
+  },
+  {
+    id: 'honor', name: 'HONOR', system: 'MagicOS',
+    about: 'Ajustes › Acerca del teléfono', tap: 'Número de compilación',
+    aboutNote: 'Solo el propietario del dispositivo puede activar las opciones de desarrollador. No están disponibles para usuarios secundarios ni en Espacio Privado.',
+    dev: 'Ajustes › Sistema y actualizaciones › Opciones de desarrollador',
+    note: 'Si se pregunta para qué usar el USB, elige «Transferir archivos».',
+    always: 'Permitir siempre desde este ordenador', allow: 'Aceptar',
+    switches: [
+      { name: 'Permitir depuración ADB en modo de solo carga', off: false, why: 'Activa esta opción primero. De lo contrario, los teléfonos HONOR pueden desactivar la depuración por USB al cabo de un tiempo o al desconectar el cable.' },
+      { name: 'Depuración por USB', off: false },
+    ],
+  },
+  {
+    id: 'huawei', name: 'HUAWEI', system: 'HarmonyOS / EMUI',
+    about: 'Ajustes › Acerca del teléfono', tap: 'Versión de HarmonyOS',
+    aboutNote: 'En EMUI, toca «Número de compilación». HarmonyOS 5 y versiones posteriores (HarmonyOS NEXT) no incluyen Android ni su depuración por USB, por lo que Pinky no se puede usar. Solo el propietario puede activar las opciones de desarrollador; no están disponibles para usuarios secundarios, en Espacio Privado ni en modo estudiante.',
+    dev: 'Ajustes › Sistema y actualizaciones › Opciones de desarrollador',
+    note: 'Si se pregunta para qué usar el USB, elige «Transferir archivos». Si la instalación se bloquea, desactiva «Protección mejorada» en «Ajustes › Sistema y actualizaciones › Modo puro».',
+    always: 'Permitir siempre desde este ordenador', allow: 'Aceptar',
+    switches: [
+      { name: 'Permitir depuración ADB en modo de solo carga', off: false, why: 'Activa esta opción primero. HUAWEI la requiere junto con la depuración por USB; de lo contrario, esta puede no estar disponible o desactivarse automáticamente.' },
+      { name: 'Depuración por USB', off: false },
+      { name: 'Supervisar aplicaciones instaladas mediante ADB', off: true, why: 'Si está activada, tendrás que confirmar cada instalación en el teléfono.' },
+    ],
+  },
+  {
+    id: 'samsung', name: 'Samsung', system: 'One UI',
+    about: 'Ajustes › Acerca del teléfono › Información de software', tap: 'Número de compilación', aboutNote: '',
+    dev: 'Ajustes › Opciones de desarrollador',
+    note: '«Opciones de desarrollador» está al final de Ajustes. En algunos modelos, busca en «Administración general».',
+    always: 'Permitir siempre desde este ordenador', allow: 'Permitir',
+    switches: [
+      { name: 'Bloqueador automático', off: true, path: 'Ajustes › Seguridad y privacidad › Bloqueador automático', why: 'Desactívalo primero. Mientras el bloqueador automático esté activado, la depuración por USB permanecerá desactivada y atenuada. El teléfono puede pedir tu huella o la contraseña de bloqueo.' },
+      { name: 'Depuración por USB', off: false },
+    ],
+  },
+  {
+    id: 'pixel', name: 'Google Pixel', system: 'Android puro',
+    about: 'Ajustes › Información del teléfono', tap: 'Número de compilación',
+    aboutNote: 'El nombre de «Información del teléfono» puede variar según la versión de Android y el idioma.',
+    dev: 'Ajustes › Sistema › Opciones de desarrollador', note: '',
+    always: 'Permitir siempre desde este ordenador', allow: 'Permitir',
+    switches: [{ name: 'Depuración por USB', off: false }],
+  },
+  {
+    id: 'other', name: 'Otra marca', system: 'Android',
+    about: 'Ajustes › Acerca del teléfono', tap: 'Número de compilación',
+    aboutNote: 'En algunos teléfonos, busca en «Acerca del teléfono › Información de software». Los nombres de los menús pueden variar según la versión de Android y el idioma.',
+    dev: 'Ajustes › Sistema › Opciones de desarrollador',
+    note: 'Si no aparecen las opciones de desarrollador, usa la búsqueda de Ajustes.',
+    always: 'Permitir siempre desde este ordenador', allow: 'Permitir',
+    switches: [{ name: 'Depuración por USB', off: false }],
+  },
+];
+
+
+const supportedLocales = ['zh-CN', 'en', 'es'];
+const messages = {
+  'zh-CN': {
+    'page.title': 'Android USB 手机设置指南',
+    'page.description': '按手机品牌一步步开启 Android 开发者选项和 USB 调试，完成数据线连接与授权。',
+    'skip': '跳转到设置指南', 'nav.label': '指南导航', 'nav.home': '手机设置指南首页',
+    'nav.brand': '手机设置指南', 'nav.start': '开始连接', 'nav.usb': 'USB 数据线',
+    'nav.guide': '设置指南', 'nav.steps': '设置步骤', 'nav.developer': '开发者选项',
+    'nav.debugging': 'USB 调试', 'nav.connect': '连接与授权', 'nav.check': '检查设置',
+    'nav.noteTitle': '跟着手机，一步一步来', 'nav.noteBody': '选择你的品牌，我们会显示对应的菜单和设置。',
+    'nav.help': '遇到问题', 'nav.source': '指南内容源自 Pinky', 'nav.version': '独立网页实现 · 开源内容改编',
+    'breadcrumb.phone': '手机', 'breadcrumb.guide': 'USB 连接指南', 'topbar.tagline': '一根数据线，开始连接',
+    'language.label': '页面语言', 'language.auto': '跟随浏览器',
+    'intro.eyebrow': 'LET’S GET CONNECTED', 'intro.title': '连接你的 Android 手机',
+    'intro.body': '选择品牌，跟着手机上的设置一步步操作。', 'card.label': 'Android 手机连接指南',
+    'card.title': '通过 USB 连接', 'card.body': '准备一根支持数据传输的 USB 线。', 'card.time': '约 3 分钟',
+    'brand.title': '你的手机是什么品牌？', 'brand.label': '手机品牌',
+    'brand.note': '不同机型和系统版本的菜单名称可能不同，请以手机上的实际名称为准。',
+    'progress.title': '设置进度', 'progress.count': '{count} / 4 已完成', 'progress.done': 'USB 设置已完成',
+    'fallback': '当前显示三星的 USB 设置步骤。若品牌切换没有响应，请在浏览器中打开本文件并允许 JavaScript。',
+    'completion.body': '已记录你的设置进度。接下来，请在电脑上的调试工具中确认手机可以使用。',
+    'footer.saved': '进度仅保存在当前浏览器', 'footer.reset': '重置进度',
+    'footnote.body': '无需连接手机即可查看指南。勾选步骤仅记录手动设置进度。', 'footnote.source': '查看原始指南',
+    'help.close': '关闭排障提示', 'help.title': 'USB 连接遇到问题？', 'help.body': '从这些最常见的情况开始排查。', 'help.done': '知道了',
+    'help.cable.title': '电脑找不到 USB 手机',
+    'help.cable.body': '确认数据线支持数据传输，手机已解锁，且 USB 调试已开启。尝试更换数据线或电脑 USB 接口；手机询问 USB 用途时选择“传输文件”。',
+    'help.prompt.title': '手机没有弹出“允许 USB 调试”',
+    'help.prompt.body': '先拔下数据线再插上。如果仍无提示，在开发者选项里选择“撤消 USB 调试授权”（Android 17 中叫“撤销 adb 调试授权”），再重新插线并允许这台电脑。',
+    'help.switch.title': 'USB 调试变灰，或过一会儿自动关闭',
+    'help.switch.body': '三星请先关闭“安全与隐私 › 自动拦截程序”。荣耀与华为请先开启“仅充电模式下允许 ADB 调试”。小米的“USB 调试（安全设置）”开启后需要重启手机。请回到品牌对应步骤检查。',
+    'toast.storage': '浏览器未允许保存，当前设置仅在本次页面中保留', 'toast.reset': '已重置当前品牌的 USB 设置进度',
+    'menu.then': '，然后', 'switch.on': '开启“{name}”', 'switch.off': '关闭“{name}”',
+    'step.1.title': '打开开发者选项',
+    'step.1.body': '连续点按“{tap}”7 次，直到提示已进入开发者模式。如果要求输入锁屏密码，请输入。',
+    'step.1.confirm': '开发者选项已开启', 'step.2.title': '打开 USB 调试', 'step.2.confirm': '上述开关已在手机上设置好',
+    'step.3.title': '连接手机，并允许这台电脑调试',
+    'step.3.body': '用支持数据传输的 USB 线把手机连到电脑。解锁手机，弹出提示时勾选复选框，再点按“{allow}”。',
+    'step.3.confirm': '我已在手机上允许这台电脑调试', 'step.3.help': '手机没有弹出这个提示？',
+    'authorization.label': '手机授权弹窗示意：允许 USB 调试，勾选始终允许后点按{allow}',
+    'authorization.caption': '手机上显示的提示 · 示意', 'authorization.title': '允许 USB 调试吗？', 'authorization.cancel': '取消',
+    'step.4.title': '检查 USB 设置',
+    'step.4.body': '核对下面的设置，再回到电脑上的调试工具或设备管理工具，确认手机可以正常使用。',
+    'step.4.check1': '已开启开发者选项', 'step.4.check2': '已设置 USB 调试及品牌所需开关', 'step.4.check3': '已连接数据线并允许电脑调试',
+    'step.4.note': '勾选步骤仅记录你已完成的设置，实际连接状态以调试工具为准。', 'step.4.confirm': '我已确认 USB 设置完成',
+  },
+  en: {
+    'page.title': 'Android USB Setup Guide',
+    'page.description': 'Enable Android Developer options and USB debugging with instructions for your phone brand, then connect and authorize your computer.',
+    'skip': 'Skip to the setup guide', 'nav.label': 'Guide navigation', 'nav.home': 'Phone setup home',
+    'nav.brand': 'Phone setup', 'nav.start': 'GET CONNECTED', 'nav.usb': 'USB cable',
+    'nav.guide': 'Setup guide', 'nav.steps': 'SETUP STEPS', 'nav.developer': 'Developer options',
+    'nav.debugging': 'USB debugging', 'nav.connect': 'Connect & authorize', 'nav.check': 'Check your settings',
+    'nav.noteTitle': 'One step at a time', 'nav.noteBody': 'Choose your phone brand to see the right menus and settings.',
+    'nav.help': 'Need help?', 'nav.source': 'Guide adapted from Pinky', 'nav.version': 'Independent web guide · Open-source content',
+    'breadcrumb.phone': 'Phone', 'breadcrumb.guide': 'USB setup guide', 'topbar.tagline': 'One cable. Ready to connect.',
+    'language.label': 'Page language', 'language.auto': 'Browser language',
+    'intro.eyebrow': 'LET’S GET CONNECTED', 'intro.title': 'Connect your Android phone',
+    'intro.body': 'Choose your brand, then follow the steps on your phone.', 'card.label': 'Android phone connection guide',
+    'card.title': 'Connect via USB', 'card.body': 'Use a USB cable that supports data transfer.', 'card.time': 'About 3 min',
+    'brand.title': 'What brand is your phone?', 'brand.label': 'Phone brand',
+    'brand.note': 'Menu names vary by model and system version. Follow the names shown on your phone.',
+    'progress.title': 'Setup progress', 'progress.count': '{count} / 4 complete', 'progress.done': 'USB setup complete',
+    'fallback': 'Samsung USB steps are shown by default. If brand selection does not respond, open this file in a browser with JavaScript enabled.',
+    'completion.body': 'Your progress has been saved. Next, check that your phone is available in the debugging tool on your computer.',
+    'footer.saved': 'Progress is saved only in this browser', 'footer.reset': 'Reset progress',
+    'footnote.body': 'You can read this guide without connecting a phone. Checkboxes only record the steps you confirm manually.', 'footnote.source': 'View the original guide',
+    'help.close': 'Close troubleshooting', 'help.title': 'Trouble connecting via USB?', 'help.body': 'Start with these common issues.', 'help.done': 'Got it',
+    'help.cable.title': 'My computer cannot find the phone',
+    'help.cable.body': 'Make sure the cable supports data transfer, the phone is unlocked, and USB debugging is enabled. Try another cable or USB port. If asked what to use USB for, select “File transfer”.',
+    'help.prompt.title': 'The “Allow USB debugging” prompt does not appear',
+    'help.prompt.body': 'Unplug the cable and reconnect it. If no prompt appears, choose “Revoke USB debugging authorizations” in Developer options (called “Revoke adb debugging authorizations” on Android 17), then reconnect and authorize this computer.',
+    'help.switch.title': 'USB debugging is grayed out or turns off by itself',
+    'help.switch.body': 'On Samsung, turn off “Security and privacy › Auto Blocker” first. On HONOR and HUAWEI, enable “Allow ADB debugging in charge only mode”. On Xiaomi, restart after enabling “USB debugging (Security settings)”. Check the steps for your brand.',
+    'toast.storage': 'Your browser could not save these settings. They will only last for this page session.', 'toast.reset': 'USB setup progress reset for this brand',
+    'menu.then': ', then ', 'switch.on': 'Turn on “{name}”', 'switch.off': 'Turn off “{name}”',
+    'step.1.title': 'Enable Developer options',
+    'step.1.body': 'Tap “{tap}” 7 times until the phone says developer mode is enabled. Enter your screen lock password if asked.',
+    'step.1.confirm': 'Developer options is enabled', 'step.2.title': 'Enable USB debugging', 'step.2.confirm': 'I have set the switches shown above on my phone',
+    'step.3.title': 'Connect your phone and authorize this computer',
+    'step.3.body': 'Connect your phone to the computer using a USB data cable. Unlock the phone. When the prompt appears, select the checkbox, then tap “{allow}”.',
+    'step.3.confirm': 'I have allowed this computer to debug my phone', 'step.3.help': 'Not seeing this prompt on your phone?',
+    'authorization.label': 'Example phone prompt: allow USB debugging, select Always allow, then tap {allow}',
+    'authorization.caption': 'EXAMPLE PROMPT ON YOUR PHONE', 'authorization.title': 'Allow USB debugging?', 'authorization.cancel': 'Cancel',
+    'step.4.title': 'Check your USB settings',
+    'step.4.body': 'Review these settings, then return to your computer’s debugging or device management tool to check that the phone is available.',
+    'step.4.check1': 'Developer options is enabled', 'step.4.check2': 'USB debugging and brand-specific switches are set', 'step.4.check3': 'The USB cable is connected and this computer is authorized',
+    'step.4.note': 'Checkboxes only record the settings you confirm. Check the debugging tool for the actual connection status.', 'step.4.confirm': 'I have confirmed that USB setup is complete',
+  },
+  es: {
+    'page.title': 'Guía de configuración USB de Android',
+    'page.description': 'Activa las opciones de desarrollador y la depuración por USB según la marca de tu teléfono, conecta el cable y autoriza tu ordenador.',
+    'skip': 'Ir a la guía de configuración', 'nav.label': 'Navegación de la guía', 'nav.home': 'Inicio de la guía del teléfono',
+    'nav.brand': 'Configura tu móvil', 'nav.start': 'EMPIEZA A CONECTAR', 'nav.usb': 'Cable USB',
+    'nav.guide': 'Guía', 'nav.steps': 'PASOS DE CONFIGURACIÓN', 'nav.developer': 'Opciones de desarrollador',
+    'nav.debugging': 'Depuración por USB', 'nav.connect': 'Conexión y autorización', 'nav.check': 'Revisar los ajustes',
+    'nav.noteTitle': 'Paso a paso, con tu teléfono', 'nav.noteBody': 'Elige la marca para ver los menús y ajustes correspondientes.',
+    'nav.help': '¿Necesitas ayuda?', 'nav.source': 'Guía adaptada de Pinky', 'nav.version': 'Guía web independiente · Contenido de código abierto',
+    'breadcrumb.phone': 'Teléfono', 'breadcrumb.guide': 'Guía de conexión USB', 'topbar.tagline': 'Un cable para empezar a conectar.',
+    'language.label': 'Idioma de la página', 'language.auto': 'Idioma del navegador',
+    'intro.eyebrow': 'VAMOS A CONECTAR', 'intro.title': 'Conecta tu teléfono Android',
+    'intro.body': 'Elige tu marca y sigue los pasos en tu teléfono.', 'card.label': 'Guía de conexión de teléfonos Android',
+    'card.title': 'Conectar por USB', 'card.body': 'Prepara un cable USB que permita transferir datos.', 'card.time': 'Unos 3 min',
+    'brand.title': '¿De qué marca es tu teléfono?', 'brand.label': 'Marca del teléfono',
+    'brand.note': 'Los nombres de los menús varían según el modelo y la versión del sistema. Sigue los que aparezcan en tu teléfono.',
+    'progress.title': 'Progreso de configuración', 'progress.count': '{count} / 4 completados', 'progress.done': 'Configuración USB completada',
+    'fallback': 'Se muestran los pasos USB de Samsung de forma predeterminada. Si el selector de marca no responde, abre este archivo en un navegador con JavaScript activado.',
+    'completion.body': 'Se ha guardado tu progreso. Ahora comprueba que tu teléfono esté disponible en la herramienta de depuración del ordenador.',
+    'footer.saved': 'El progreso solo se guarda en este navegador', 'footer.reset': 'Restablecer progreso',
+    'footnote.body': 'Puedes leer esta guía sin conectar un teléfono. Las casillas solo registran los pasos que confirmas manualmente.', 'footnote.source': 'Ver la guía original',
+    'help.close': 'Cerrar la ayuda', 'help.title': '¿Problemas con la conexión USB?', 'help.body': 'Empieza por estos problemas frecuentes.', 'help.done': 'Entendido',
+    'help.cable.title': 'El ordenador no encuentra el teléfono',
+    'help.cable.body': 'Comprueba que el cable permita transferir datos, el teléfono esté desbloqueado y la depuración por USB esté activada. Prueba otro cable o puerto USB. Si se pregunta para qué usar el USB, elige «Transferencia de archivos».',
+    'help.prompt.title': 'No aparece el aviso «Permitir depuración por USB»',
+    'help.prompt.body': 'Desconecta el cable y vuelve a conectarlo. Si no aparece el aviso, selecciona «Revocar autorizaciones de depuración USB» en las opciones de desarrollador («Revocar autorizaciones de depuración adb» en Android 17), vuelve a conectar el cable y autoriza este ordenador.',
+    'help.switch.title': 'La depuración por USB está atenuada o se desactiva sola',
+    'help.switch.body': 'En Samsung, desactiva primero «Seguridad y privacidad › Bloqueador automático». En HONOR y HUAWEI, activa «Permitir depuración ADB en modo de solo carga». En Xiaomi, reinicia después de activar «Depuración por USB (ajustes de seguridad)». Revisa los pasos de tu marca.',
+    'toast.storage': 'Tu navegador no pudo guardar los ajustes. Solo se conservarán durante esta sesión de la página.', 'toast.reset': 'Se ha restablecido el progreso USB de esta marca',
+    'menu.then': ', después, ', 'switch.on': 'Activa «{name}»', 'switch.off': 'Desactiva «{name}»',
+    'step.1.title': 'Activa las opciones de desarrollador',
+    'step.1.body': 'Toca «{tap}» 7 veces hasta que el teléfono indique que el modo de desarrollador está activado. Introduce la contraseña de bloqueo si se solicita.',
+    'step.1.confirm': 'Las opciones de desarrollador están activadas', 'step.2.title': 'Activa la depuración por USB', 'step.2.confirm': 'He configurado los interruptores anteriores en mi teléfono',
+    'step.3.title': 'Conecta el teléfono y autoriza este ordenador',
+    'step.3.body': 'Conecta el teléfono al ordenador con un cable USB de datos. Desbloquea el teléfono. Cuando aparezca el aviso, marca la casilla y toca «{allow}».',
+    'step.3.confirm': 'He autorizado a este ordenador para depurar mi teléfono', 'step.3.help': '¿No aparece este aviso en tu teléfono?',
+    'authorization.label': 'Ejemplo de aviso: permite la depuración por USB, marca Permitir siempre y toca {allow}',
+    'authorization.caption': 'EJEMPLO DE AVISO EN TU TELÉFONO', 'authorization.title': '¿Permitir depuración por USB?', 'authorization.cancel': 'Cancelar',
+    'step.4.title': 'Comprueba los ajustes USB',
+    'step.4.body': 'Revisa estos ajustes y vuelve a la herramienta de depuración o de gestión de dispositivos del ordenador para comprobar que el teléfono esté disponible.',
+    'step.4.check1': 'Las opciones de desarrollador están activadas', 'step.4.check2': 'La depuración por USB y los ajustes de la marca están configurados', 'step.4.check3': 'El cable USB está conectado y el ordenador está autorizado',
+    'step.4.note': 'Las casillas solo registran los ajustes que confirmas. Consulta la herramienta de depuración para conocer el estado real de la conexión.', 'step.4.confirm': 'He confirmado que la configuración USB está completada',
+  },
+};
+
+function resolveLocale(preference = 'auto', languages = []) {
+  if (supportedLocales.includes(preference)) return preference;
+  for (const language of languages) {
+    const base = String(language).toLowerCase().replaceAll('_', '-').split('-')[0];
+    if (base === 'zh') return 'zh-CN';
+    if (base === 'en' || base === 'es') return base;
+  }
+  return 'en';
+}
+
+function translate(locale, key, values = {}) {
+  const message = messages[locale]?.[key] ?? messages.en[key];
+  if (message === undefined) throw new Error(`Missing translation: ${key}`);
+  return message.replace(/\{(\w+)\}/g, (match, name) => Object.hasOwn(values, name) ? String(values[name]) : match);
+}
+
+const getBrands = locale => ({ 'zh-CN': brands, en: brandsEn, es: brandsEs }[locale] || brandsEn);
+
 // Brand instructions are adapted from DIYgod/pinky; see NOTICE.
+
 const icons = {
+  language: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18Z"/>',
+  chevron: '<path d="m7 10 5 5 5-5"/>',
   phone: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/>',
   usb: '<path d="M12 21V4m0 0-3 3m3-3 3 3M12 16l-5-4V9m5 4 5-4V6"/><circle cx="7" cy="7" r="1.5"/><rect x="15.5" y="3" width="3" height="3" rx=".4"/><circle cx="12" cy="20" r="1.5"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
@@ -292,29 +671,41 @@ const icons = {
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name] || icons.phone}</svg>`;
 const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function menuPath(path, tap = '') {
+function menuPath(path, tap = '', locale = 'zh-CN') {
   const parts = path.split('›').map(part => part.trim()).filter(Boolean);
   if (tap) parts.push(`${tap} ×7`);
-  return `<div class="menu-path" aria-label="${escapeHtml(parts.join('，然后'))}">${parts.map((part, index) => `${index ? '<span class="menu-chevron" aria-hidden="true">›</span>' : ''}<span class="menu-chip ${tap && index === parts.length - 1 ? 'tap' : ''}">${escapeHtml(part)}</span>`).join('')}</div>`;
+  return `<div class="menu-path" aria-label="${escapeHtml(parts.join(translate(locale, 'menu.then')))}">${parts.map((part, index) => `${index ? '<span class="menu-chevron" aria-hidden="true">›</span>' : ''}<span class="menu-chip ${tap && index === parts.length - 1 ? 'tap' : ''}">${escapeHtml(part)}</span>`).join('')}</div>`;
 }
 function renderBrandOptions(brands, selectedId) {
   return brands.map(brand => `<button type="button" class="brand-option" role="radio" aria-checked="${brand.id === selectedId}" data-brand="${brand.id}" tabindex="${brand.id === selectedId ? '0' : '-1'}">${escapeHtml(brand.name)}<span class="brand-check">${icon('check')}</span></button>`).join('');
 }
-function renderUsbSteps(brand, completed = []) {
+function renderUsbSteps(brand, completed = [], locale = 'zh-CN') {
+  const t = (key, values) => translate(locale, key, values);
+  const text = (key, values) => escapeHtml(t(key, values));
+  const path = (value, tap = '') => menuPath(value, tap, locale);
   const done = new Set(completed);
   const note = text => text ? `<p class="small-note">${escapeHtml(text)}</p>` : '';
   const step = (number, title, body, confirm) => `<section class="step ${done.has(number) ? 'done' : ''}" id="step-${number}" aria-labelledby="step-title-${number}"><div class="step-number" aria-hidden="true">${done.has(number) ? icon('check') : number}</div><div class="step-title"><h3 id="step-title-${number}">${escapeHtml(title)}</h3></div><div class="step-body">${body}</div><label class="step-confirm"><input type="checkbox" data-complete="${number}" ${done.has(number) ? 'checked' : ''}/><span>${escapeHtml(confirm)}</span></label></section>`;
-  const switches = brand.switches.map(item => `<div class="switch-row"><span class="switch-illustration ${item.off ? 'off' : ''}" aria-hidden="true"></span><div class="switch-content"><strong>${item.off ? '关闭' : '开启'}“${escapeHtml(item.name)}”</strong>${item.path ? menuPath(item.path) : ''}${item.why ? `<p>${escapeHtml(item.why)}</p>` : ''}</div></div>`).join('');
-  const checks = ['已开启开发者选项', '已设置 USB 调试及品牌所需开关', '已连接数据线并允许电脑调试'];
-  return step(1, '打开开发者选项', `${menuPath(brand.about, brand.tap)}<p>连续点按“${escapeHtml(brand.tap)}”7 次，直到提示已进入开发者模式。如果要求输入锁屏密码，请输入。</p>${note(brand.aboutNote)}`, '开发者选项已开启')
-    + step(2, '打开 USB 调试', `${menuPath(brand.dev)}<div class="switch-list">${switches}</div>${note(brand.note)}`, '上述开关已在手机上设置好')
-    + step(3, '连接手机，并允许这台电脑调试', `<p>用支持数据传输的 USB 线把手机连到电脑。解锁手机，弹出提示时勾选复选框，再点按“${escapeHtml(brand.allow)}”。</p><div class="authorization" role="img" aria-label="手机授权弹窗示意：允许 USB 调试，勾选始终允许后点按${escapeHtml(brand.allow)}"><div class="preview-label">手机上显示的提示 · 示意</div><h4>允许 USB 调试吗？</h4><div class="sketch-lines"><span></span><span></span></div><div class="sketch-checkbox"><span class="sketch-check">${icon('check')}</span>${escapeHtml(brand.always)}</div><div class="sketch-actions"><span>取消</span><span class="sketch-allow">${escapeHtml(brand.allow)}</span></div></div><button class="inline-help" data-help="prompt">手机没有弹出这个提示？</button>`, '我已在手机上允许这台电脑调试')
-    + step(4, '检查 USB 设置', `<p>核对下面的设置，再回到电脑上的调试工具或设备管理工具，确认手机可以正常使用。</p><div class="check-list">${checks.map((text, index) => `<div class="check-item ${done.has(index + 1) ? 'ready' : ''}">${icon(done.has(index + 1) ? 'check' : 'phone')}<span>${text}</span></div>`).join('')}</div><p class="small-note">勾选步骤仅记录你已完成的设置，实际连接状态以调试工具为准。</p>`, '我已确认 USB 设置完成');
+  const switches = brand.switches.map(item => `<div class="switch-row"><span class="switch-illustration ${item.off ? 'off' : ''}" aria-hidden="true"></span><div class="switch-content"><strong>${text(item.off ? 'switch.off' : 'switch.on', { name: item.name })}</strong>${item.path ? path(item.path) : ''}${item.why ? `<p>${escapeHtml(item.why)}</p>` : ''}</div></div>`).join('');
+  const checks = [1, 2, 3].map(number => t(`step.4.check${number}`));
+  return step(1, t('step.1.title'), `${path(brand.about, brand.tap)}<p>${text('step.1.body', { tap: brand.tap })}</p>${note(brand.aboutNote)}`, t('step.1.confirm'))
+    + step(2, t('step.2.title'), `${path(brand.dev)}<div class="switch-list">${switches}</div>${note(brand.note)}`, t('step.2.confirm'))
+    + step(3, t('step.3.title'), `<p>${text('step.3.body', { allow: brand.allow })}</p><div class="authorization" role="img" aria-label="${text('authorization.label', { allow: brand.allow })}"><div class="preview-label">${text('authorization.caption')}</div><h4>${text('authorization.title')}</h4><div class="sketch-lines"><span></span><span></span></div><div class="sketch-checkbox"><span class="sketch-check">${icon('check')}</span>${escapeHtml(brand.always)}</div><div class="sketch-actions"><span>${text('authorization.cancel')}</span><span class="sketch-allow">${escapeHtml(brand.allow)}</span></div></div><button class="inline-help" data-help="prompt">${text('step.3.help')}</button>`, t('step.3.confirm'))
+    + step(4, t('step.4.title'), `<p>${text('step.4.body')}</p><div class="check-list">${checks.map((value, index) => `<div class="check-item ${done.has(index + 1) ? 'ready' : ''}">${icon(done.has(index + 1) ? 'check' : 'phone')}<span>${escapeHtml(value)}</span></div>`).join('')}</div><p class="small-note">${text('step.4.note')}</p>`, t('step.4.confirm'));
 }
 
 
 const $ = selector => document.querySelector(selector);
 const STORAGE_KEY = 'android-setup-guide:v1';
+const LANGUAGE_KEY = 'android-setup-guide:language:v1';
+let languagePreference = 'auto';
+try {
+  const value = localStorage.getItem(LANGUAGE_KEY);
+  if (supportedLocales.includes(value)) languagePreference = value;
+} catch {}
+const browserLanguages = () => navigator.languages?.length ? navigator.languages : [navigator.language];
+let locale = resolveLocale(languagePreference, browserLanguages());
+const t = (key, values) => translate(locale, key, values);
 let saved = {};
 try {
   const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -331,21 +722,42 @@ const completed = () => progress[progressKey()];
 
 function persist() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ brand: brandId, progress })); }
-  catch { toast('浏览器未允许保存，当前进度仅在本次页面中保留'); }
+  catch { toast(t('toast.storage')); }
 }
 function renderSteps() {
-  const brand = brands.find(item => item.id === brandId);
-  $('#steps').innerHTML = renderUsbSteps(brand, completed());
+  const brand = getBrands(locale).find(item => item.id === brandId);
+  $('#steps').innerHTML = renderUsbSteps(brand, completed(), locale);
   const count = completed().length;
-  $('#progress-count').textContent = `${count} / 4 已完成`;
-  $('#progress-label').textContent = count === 4 ? 'USB 设置已完成' : '设置进度';
+  $('#progress-count').textContent = t('progress.count', { count });
+  $('#progress-label').textContent = t(count === 4 ? 'progress.done' : 'progress.title');
   $('#progress-fill').style.width = `${count * 25}%`;
   $('.progress-track').setAttribute('aria-valuenow', String(count));
   $('#completion').hidden = count !== 4;
 }
 function renderBrands() {
-  $('#brand-picker').innerHTML = renderBrandOptions(brands, brandId);
-  $('#system-label').textContent = brands.find(brand => brand.id === brandId).system;
+  const localizedBrands = getBrands(locale);
+  $('#brand-picker').innerHTML = renderBrandOptions(localizedBrands, brandId);
+  $('#system-label').textContent = localizedBrands.find(brand => brand.id === brandId).system;
+}
+function applyLanguage() {
+  locale = resolveLocale(languagePreference, browserLanguages());
+  document.documentElement.lang = locale;
+  document.title = t('page.title');
+  $('meta[name="description"]').content = t('page.description');
+  document.querySelectorAll('[data-i18n]').forEach(element => {
+    element.textContent = t(element.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
+    element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel));
+  });
+  document.querySelectorAll('[data-language-select]').forEach(select => {
+    select.value = languagePreference;
+    select.disabled = false;
+  });
+  $('#toast').hidden = true;
+  renderBrands();
+  renderSteps();
+  if ($('#help-dialog').open) renderHelp($('#help-content details[open]')?.dataset.helpKey || 'cable');
 }
 function selectBrand(id) {
   if (!brands.some(brand => brand.id === id)) return;
@@ -361,13 +773,11 @@ function toast(message) {
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => { $('#toast').hidden = true; }, 2800);
 }
-const helpItems = [
-  ['cable', '电脑找不到 USB 手机', '确认数据线支持数据传输，手机已解锁，且 USB 调试已开启。尝试更换数据线或电脑 USB 接口；手机询问 USB 用途时选择“传输文件”。'],
-  ['prompt', '手机没有弹出“允许 USB 调试”', '先拔下数据线再插上。如果仍无提示，在开发者选项里选择“撤消 USB 调试授权”（Android 17 中叫“撤销 adb 调试授权”），再重新插线并允许这台电脑。'],
-  ['switch', 'USB 调试变灰，或过一会儿自动关闭', '三星请先关闭“安全与隐私 › 自动拦截程序”。荣耀与华为请先开启“仅充电模式下允许 ADB 调试”。小米的“USB 调试（安全设置）”开启后需要重启手机。请回到品牌对应步骤检查。'],
-];
+function renderHelp(selected = 'cable') {
+  $('#help-content').innerHTML = ['cable', 'prompt', 'switch'].map(key => `<details data-help-key="${key}" ${key === selected ? 'open' : ''}><summary>${escapeHtml(t(`help.${key}.title`))}</summary><p>${escapeHtml(t(`help.${key}.body`))}</p></details>`).join('');
+}
 function openHelp(selected = 'cable') {
-  $('#help-content').innerHTML = helpItems.map(([key, title, body]) => `<details ${key === selected ? 'open' : ''}><summary>${escapeHtml(title)}</summary><p>${escapeHtml(body)}</p></details>`).join('');
+  renderHelp(selected);
   if (!$('#help-dialog').open) $('#help-dialog').showModal();
 }
 document.addEventListener('click', event => {
@@ -400,7 +810,7 @@ $('#reset-progress').addEventListener('click', () => {
   progress[progressKey()] = [];
   persist();
   renderSteps();
-  toast('已重置当前品牌的 USB 设置进度');
+  toast(t('toast.reset'));
 });
 $('#help-button').addEventListener('click', () => openHelp());
 $('#close-help').addEventListener('click', () => $('#help-dialog').close());
@@ -410,8 +820,19 @@ $('#help-dialog').addEventListener('click', event => {
   const bounds = event.target.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) event.target.close();
 });
-renderBrands();
-renderSteps();
+document.querySelectorAll('[data-language-select]').forEach(select => {
+  select.addEventListener('change', () => {
+    if (select.value !== 'auto' && !supportedLocales.includes(select.value)) return;
+    languagePreference = select.value;
+    applyLanguage();
+    try { localStorage.setItem(LANGUAGE_KEY, languagePreference); }
+    catch { toast(t('toast.storage')); }
+  });
+});
+window.addEventListener('languagechange', () => {
+  if (languagePreference === 'auto') applyLanguage();
+});
+applyLanguage();
 document.documentElement.classList.add('interactive');
 
 })();</script>

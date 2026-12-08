@@ -4,6 +4,6 @@ Brand-specific instructions and Chinese copy adapted from DIYgod/pinky, licensed
 Upstream: https://github.com/DIYgod/pinky
 Reference revision: fef6a03f0fac581424f9184a1181af7b9abb04cf (2026-12-07)
 Sources: ui/brands.go, ui/addandroid.go, ui/addphone.go, cmd/pinky/locales/zh-Hans.json
-Changes: adapted native application setup instructions into a browser-based guide; added local completion tracking and USB troubleshooting. The guide now covers USB only and is delivered as self-contained HTML.
+Changes: adapted native application setup instructions into a browser-based guide; added local completion tracking and USB troubleshooting. The guide covers USB only and is delivered as self-contained HTML. Added English and Spanish translations, browser language detection, and a saved language preference.
 This is an independent web implementation; it does not include Pinky or an ADB server.
 Original license: UPSTREAM-LICENSE
