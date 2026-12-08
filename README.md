@@ -24,3 +24,9 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 ```sh
 node build.mjs
 ```
+
+## GitHub Pages
+
+发布内容为 `dist/`，通过 `gh-pages` 分支的根目录发布；`main` 保留完整源码。`dist/.nojekyll` 用于直接托管静态文件。
+
+在仓库的 **Settings → Pages** 中选择 **Deploy from a branch → gh-pages → / (root)**。账号套餐需要支持当前仓库的可见性。
