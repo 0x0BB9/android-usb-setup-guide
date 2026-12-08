@@ -66,3 +66,35 @@ select:focus-visible{outline:3px solid #b1a9ff;outline-offset:4px}
   .guide-footer>span{font-size:11px;flex:1;min-width:160px}
   .text-button{font-size:11px}
 }
+
+/* Continue from phone preparation to the desktop app in step five. */
+.sidebar{overflow-y:auto}
+.pinky-download-card{background:#f8f7fe;border:1px solid #e8e2fb;border-radius:10px;padding:20px;margin:17px 0 20px}
+.pinky-download-card h4,.pinky-followup h4,.pinky-next-title{font-size:16px;line-height:1.6;font-weight:600;margin:0;color:#4e455f}
+.pinky-download-card>p{margin:7px 0 15px}
+.pinky-download-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;max-width:100%;border-radius:8px;background:var(--accent);color:#fff;padding:11px 16px;font-size:14px;font-weight:600;line-height:1.5}
+.pinky-download-link:hover{background:var(--accent-dark)}
+.pinky-download-link svg{width:18px;height:18px;flex-shrink:0}
+.pinky-platforms{display:grid;gap:13px;margin:22px 0 0}
+.pinky-platforms>div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;border-top:1px solid #e9e4f5;padding-top:13px}
+.pinky-platforms dt{font-size:14px;font-weight:600;line-height:1.8;color:#655877}
+.pinky-platforms dd{font-size:14px;line-height:1.8;color:#80728f;margin:0;overflow-wrap:anywhere}
+.pinky-followup{display:grid;gap:20px;margin:20px 0 26px;padding-left:22px}
+.pinky-followup li{padding-left:5px}
+.pinky-followup li::marker{font-size:14px;font-weight:600;color:#9384ba}
+.pinky-followup p{margin:5px 0 0}
+.pinky-next-title{margin-bottom:13px}
+.pinky-choices{display:grid;gap:12px}
+.pinky-choices details{border:1px solid #e9e4f0;border-radius:9px;padding:15px 17px;background:#fefeff}
+.pinky-choices summary{font-size:15px;font-weight:600;line-height:1.6;cursor:pointer;color:#665580}
+.pinky-choices summary::marker{color:#9b8bbe}
+.pinky-task{margin:13px 0 3px;border-left:3px solid #cfc3f3;border-radius:0 6px 6px 0;padding:12px 14px;background:#f6f3fd;font-size:15px;line-height:1.8;color:#6f5c8c}
+@media(max-width:760px){
+  .pinky-download-card{padding:16px}
+  .pinky-platforms>div{grid-template-columns:1fr;gap:4px}
+  .pinky-download-link{width:100%;padding:11px 10px}
+  .pinky-choices details{padding:14px}
+  .pinky-followup{padding-left:19px}
+  .pinky-followup li{padding-left:2px}
+  .pinky-task{padding:10px 11px}
+}

@@ -1,5 +1,5 @@
 import { brands } from './brands.js';
-import { escapeHtml, renderBrandOptions, renderUsbSteps } from './guide.js';
+import { escapeHtml, renderBrandOptions, renderUsbSteps, USB_STEP_COUNT } from './guide.js';
 import { getBrands, resolveLocale, supportedLocales, translate } from './i18n.js';
 
 const $ = selector => document.querySelector(selector);
@@ -12,7 +12,7 @@ try {
 } catch {}
 const browserLanguages = () => navigator.languages?.length ? navigator.languages : [navigator.language];
 let locale = resolveLocale(languagePreference, browserLanguages());
-const t = (key, values) => translate(locale, key, values);
+const t = (key, values) => translate(locale, key, { total: USB_STEP_COUNT, ...values });
 let saved = {};
 try {
   const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -22,7 +22,7 @@ let brandId = brands.some(brand => brand.id === saved.brand) ? saved.brand : 'sa
 const progress = Object.fromEntries(brands.map(brand => {
   const key = `${brand.id}:usb`;
   const values = saved.progress?.[key];
-  return [key, Array.isArray(values) ? [...new Set(values.filter(value => Number.isInteger(value) && value >= 1 && value <= 4))] : []];
+  return [key, Array.isArray(values) ? [...new Set(values.filter(value => Number.isInteger(value) && value >= 1 && value <= USB_STEP_COUNT))] : []];
 }));
 const progressKey = () => `${brandId}:usb`;
 const completed = () => progress[progressKey()];
@@ -36,10 +36,11 @@ function renderSteps() {
   $('#steps').innerHTML = renderUsbSteps(brand, completed(), locale);
   const count = completed().length;
   $('#progress-count').textContent = t('progress.count', { count });
-  $('#progress-label').textContent = t(count === 4 ? 'progress.done' : 'progress.title');
-  $('#progress-fill').style.width = `${count * 25}%`;
+  $('#progress-label').textContent = t(count === USB_STEP_COUNT ? 'progress.done' : 'progress.title');
+  $('#progress-fill').style.width = `${count / USB_STEP_COUNT * 100}%`;
+  $('.progress-track').setAttribute('aria-valuemax', String(USB_STEP_COUNT));
   $('.progress-track').setAttribute('aria-valuenow', String(count));
-  $('#completion').hidden = count !== 4;
+  $('#completion').hidden = count !== USB_STEP_COUNT;
 }
 function renderBrands() {
   const localizedBrands = getBrands(locale);
@@ -105,7 +106,7 @@ $('#brand-picker').addEventListener('keydown', event => {
 $('#steps').addEventListener('change', event => {
   if (!event.target.matches('[data-complete]')) return;
   const number = Number(event.target.dataset.complete);
-  if (!Number.isInteger(number) || number < 1 || number > 4) return;
+  if (!Number.isInteger(number) || number < 1 || number > USB_STEP_COUNT) return;
   const next = new Set(completed());
   if (event.target.checked) next.add(number); else next.delete(number);
   progress[progressKey()] = [...next];
