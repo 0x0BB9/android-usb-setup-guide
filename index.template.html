@@ -10,36 +10,39 @@
     <style>%%STYLES%%</style>
   </head>
   <body>
-    <a class="skip-link" href="#main">跳转到设置指南</a>
+    <a class="skip-link" href="#main" data-i18n="skip">跳转到设置指南</a>
     <div class="app-shell">
-      <aside class="sidebar" aria-label="指南导航">
-        <a class="wordmark" href="#main" aria-label="手机设置指南首页"><span class="logo" data-icon="phone"></span><span>手机设置指南<span class="wordmark-sub">ANDROID SETUP</span></span></a>
-        <div class="nav-group-label">开始连接</div>
-        <nav class="nav-list" aria-label="USB 连接指南">
-          <a class="nav-item active" href="#main" aria-current="page"><span data-icon="usb"></span>USB 数据线<span class="nav-tag">设置指南</span></a>
+      <aside class="sidebar" aria-label="指南导航" data-i18n-aria-label="nav.label">
+        <div class="sidebar-header">
+          <a class="wordmark" href="#main" aria-label="手机设置指南首页" data-i18n-aria-label="nav.home"><span class="logo" data-icon="phone"></span><span><span data-i18n="nav.brand">手机设置指南</span><span class="wordmark-sub">ANDROID SETUP</span></span></a>
+          <label class="language-control mobile-language"><span data-icon="language"></span><select data-language-select aria-label="页面语言" data-i18n-aria-label="language.label" disabled><option value="auto" data-i18n="language.auto">跟随浏览器</option><option value="zh-CN" lang="zh-CN">简体中文</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select><span class="select-chevron" data-icon="chevron"></span></label>
+        </div>
+        <div class="nav-group-label" data-i18n="nav.start">开始连接</div>
+        <nav class="nav-list" aria-label="USB 连接指南" data-i18n-aria-label="breadcrumb.guide">
+          <a class="nav-item active" href="#main" aria-current="page"><span data-icon="usb"></span><span data-i18n="nav.usb">USB 数据线</span><span class="nav-tag" data-i18n="nav.guide">设置指南</span></a>
         </nav>
-        <div class="sidebar-steps"><span>设置步骤</span><a href="#step-1"><span>1</span>开发者选项</a><a href="#step-2"><span>2</span>USB 调试</a><a href="#step-3"><span>3</span>连接与授权</a><a href="#step-4"><span>4</span>检查设置</a></div>
-        <div class="sidebar-note"><span class="note-icon" data-icon="spark"></span><strong>跟着手机，一步一步来</strong><p>选择你的品牌，我们会显示对应的菜单和设置。</p></div>
-        <div class="sidebar-bottom"><button class="nav-item" id="help-button"><span data-icon="help"></span>遇到问题</button><a class="source-link" href="https://github.com/DIYgod/pinky" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span>指南内容源自 Pinky<span class="external-mark">↗</span></a><div class="version">独立网页实现 · 开源内容改编</div></div>
+        <div class="sidebar-steps"><span data-i18n="nav.steps">设置步骤</span><a href="#step-1"><span>1</span><span data-i18n="nav.developer">开发者选项</span></a><a href="#step-2"><span>2</span><span data-i18n="nav.debugging">USB 调试</span></a><a href="#step-3"><span>3</span><span data-i18n="nav.connect">连接与授权</span></a><a href="#step-4"><span>4</span><span data-i18n="nav.check">检查设置</span></a></div>
+        <div class="sidebar-note"><span class="note-icon" data-icon="spark"></span><strong data-i18n="nav.noteTitle">跟着手机，一步一步来</strong><p data-i18n="nav.noteBody">选择你的品牌，我们会显示对应的菜单和设置。</p></div>
+        <div class="sidebar-bottom"><button class="nav-item" id="help-button"><span data-icon="help"></span><span data-i18n="nav.help">遇到问题</span></button><a class="source-link" href="https://github.com/DIYgod/pinky" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span><span data-i18n="nav.source">指南内容源自 Pinky</span><span class="external-mark">↗</span></a><div class="version" data-i18n="nav.version">独立网页实现 · 开源内容改编</div></div>
       </aside>
       <div class="workspace">
-        <header class="topbar"><div class="breadcrumb"><span data-icon="phone"></span><span>手机</span><span class="crumb-divider">/</span><strong>USB 连接指南</strong></div><span class="topbar-label">一根数据线，开始连接</span></header>
+        <header class="topbar"><div class="breadcrumb"><span data-icon="phone"></span><span data-i18n="breadcrumb.phone">手机</span><span class="crumb-divider">/</span><strong data-i18n="breadcrumb.guide">USB 连接指南</strong></div><div class="topbar-actions"><span class="topbar-label" data-i18n="topbar.tagline">一根数据线，开始连接</span><label class="language-control"><span data-icon="language"></span><select data-language-select aria-label="页面语言" data-i18n-aria-label="language.label" disabled><option value="auto" data-i18n="language.auto">跟随浏览器</option><option value="zh-CN" lang="zh-CN">简体中文</option><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select><span class="select-chevron" data-icon="chevron"></span></label></div></header>
         <main id="main" tabindex="-1">
-          <div class="page-intro"><div><span class="eyebrow">LET’S GET CONNECTED</span><h1>连接你的 Android 手机</h1><p>选择品牌，跟着手机上的设置一步步操作。</p></div><div class="android-badge"><span data-icon="android"></span>Android 10+</div></div>
-          <section class="guide-card" aria-label="Android 手机连接指南">
-            <div class="card-heading"><div class="card-heading-icon" id="method-icon" data-icon="usb"></div><div><h2 id="method-title">通过 USB 连接</h2><p id="method-description">准备一根支持数据传输的 USB 线。</p></div><span class="time-badge" id="method-badge">约 3 分钟</span></div>
-            <div class="brand-section"><div class="section-label"><h3>你的手机是什么品牌？</h3><span id="system-label">One UI</span></div><div class="brand-picker" id="brand-picker" role="radiogroup" aria-label="手机品牌">%%BRANDS%%</div><p class="muted brand-note">不同机型和系统版本的菜单名称可能不同，请以手机上的实际名称为准。</p></div>
-            <div class="progress-section"><div><span id="progress-label" role="status">设置进度</span><span id="progress-count">0 / 4 已完成</span></div><div class="progress-track" role="progressbar" aria-label="设置进度" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><div id="progress-fill"></div></div></div>
-            <div class="static-notice" role="status">当前显示三星的 USB 设置步骤。若品牌切换没有响应，请在浏览器中打开本文件并允许 JavaScript。</div>
+          <div class="page-intro"><div><span class="eyebrow" data-i18n="intro.eyebrow">LET’S GET CONNECTED</span><h1 data-i18n="intro.title">连接你的 Android 手机</h1><p data-i18n="intro.body">选择品牌，跟着手机上的设置一步步操作。</p></div><div class="android-badge"><span data-icon="android"></span>Android 10+</div></div>
+          <section class="guide-card" aria-label="Android 手机连接指南" data-i18n-aria-label="card.label">
+            <div class="card-heading"><div class="card-heading-icon" id="method-icon" data-icon="usb"></div><div><h2 id="method-title" data-i18n="card.title">通过 USB 连接</h2><p id="method-description" data-i18n="card.body">准备一根支持数据传输的 USB 线。</p></div><span class="time-badge" id="method-badge" data-i18n="card.time">约 3 分钟</span></div>
+            <div class="brand-section"><div class="section-label"><h3 data-i18n="brand.title">你的手机是什么品牌？</h3><span id="system-label">One UI</span></div><div class="brand-picker" id="brand-picker" role="radiogroup" aria-label="手机品牌" data-i18n-aria-label="brand.label">%%BRANDS%%</div><p class="muted brand-note" data-i18n="brand.note">不同机型和系统版本的菜单名称可能不同，请以手机上的实际名称为准。</p></div>
+            <div class="progress-section"><div><span id="progress-label" role="status">设置进度</span><span id="progress-count">0 / 4 已完成</span></div><div class="progress-track" role="progressbar" aria-label="设置进度" data-i18n-aria-label="progress.title" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><div id="progress-fill"></div></div></div>
+            <div class="static-notice" role="status" data-i18n="fallback">当前显示三星的 USB 设置步骤。若品牌切换没有响应，请在浏览器中打开本文件并允许 JavaScript。</div>
             <div id="steps" class="steps">%%STEPS%%</div>
-            <div id="completion" class="completion" hidden><strong>USB 设置已完成</strong>已记录你的设置进度。接下来，请在电脑上的调试工具中确认手机可以使用。</div>
-            <div class="guide-footer"><span><span data-icon="lock"></span>进度仅保存在当前浏览器</span><button id="reset-progress" class="text-button">重置进度</button></div>
+            <div id="completion" class="completion" hidden><strong data-i18n="progress.done">USB 设置已完成</strong><span data-i18n="completion.body">已记录你的设置进度。接下来，请在电脑上的调试工具中确认手机可以使用。</span></div>
+            <div class="guide-footer"><span><span data-icon="lock"></span><span data-i18n="footer.saved">进度仅保存在当前浏览器</span></span><button id="reset-progress" class="text-button" data-i18n="footer.reset">重置进度</button></div>
           </section>
-          <p class="page-footnote">无需连接手机即可查看指南。勾选步骤仅记录手动设置进度。<a href="https://github.com/DIYgod/pinky/blob/main/ui/brands.go" target="_blank" rel="noopener noreferrer">查看原始指南</a> · <a href="./UPSTREAM-LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a></p>
+          <p class="page-footnote"><span data-i18n="footnote.body">无需连接手机即可查看指南。勾选步骤仅记录手动设置进度。</span><a href="https://github.com/DIYgod/pinky/blob/main/ui/brands.go" target="_blank" rel="noopener noreferrer" data-i18n="footnote.source">查看原始指南</a> · <a href="./UPSTREAM-LICENSE" target="_blank" rel="noopener noreferrer">Apache-2.0</a></p>
         </main>
       </div>
     </div>
-    <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><div class="help-icon" data-icon="help"></div><button id="close-help" class="icon-button" aria-label="关闭排障提示">×</button></div><h2 id="help-title">USB 连接遇到问题？</h2><p class="dialog-description">从这些最常见的情况开始排查。</p><div id="help-content"></div><button class="primary-button" id="help-done">知道了</button></dialog>
+    <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><div class="help-icon" data-icon="help"></div><button id="close-help" class="icon-button" aria-label="关闭排障提示" data-i18n-aria-label="help.close">×</button></div><h2 id="help-title" data-i18n="help.title">USB 连接遇到问题？</h2><p class="dialog-description" data-i18n="help.body">从这些最常见的情况开始排查。</p><div id="help-content"></div><button class="primary-button" id="help-done" data-i18n="help.done">知道了</button></dialog>
     <div class="toast" id="toast" role="status" hidden></div>
     <script>%%SCRIPT%%</script>
   </body>

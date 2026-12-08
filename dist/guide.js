@@ -1,5 +1,9 @@
 // Brand instructions are adapted from DIYgod/pinky; see NOTICE.
+import { translate } from './i18n.js';
+
 export const icons = {
+  language: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18Z"/>',
+  chevron: '<path d="m7 10 5 5 5-5"/>',
   phone: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/>',
   usb: '<path d="M12 21V4m0 0-3 3m3-3 3 3M12 16l-5-4V9m5 4 5-4V6"/><circle cx="7" cy="7" r="1.5"/><rect x="15.5" y="3" width="3" height="3" rx=".4"/><circle cx="12" cy="20" r="1.5"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
@@ -12,22 +16,25 @@ export const icons = {
 export const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name] || icons.phone}</svg>`;
 export const escapeHtml = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export function menuPath(path, tap = '') {
+export function menuPath(path, tap = '', locale = 'zh-CN') {
   const parts = path.split('›').map(part => part.trim()).filter(Boolean);
   if (tap) parts.push(`${tap} ×7`);
-  return `<div class="menu-path" aria-label="${escapeHtml(parts.join('，然后'))}">${parts.map((part, index) => `${index ? '<span class="menu-chevron" aria-hidden="true">›</span>' : ''}<span class="menu-chip ${tap && index === parts.length - 1 ? 'tap' : ''}">${escapeHtml(part)}</span>`).join('')}</div>`;
+  return `<div class="menu-path" aria-label="${escapeHtml(parts.join(translate(locale, 'menu.then')))}">${parts.map((part, index) => `${index ? '<span class="menu-chevron" aria-hidden="true">›</span>' : ''}<span class="menu-chip ${tap && index === parts.length - 1 ? 'tap' : ''}">${escapeHtml(part)}</span>`).join('')}</div>`;
 }
 export function renderBrandOptions(brands, selectedId) {
   return brands.map(brand => `<button type="button" class="brand-option" role="radio" aria-checked="${brand.id === selectedId}" data-brand="${brand.id}" tabindex="${brand.id === selectedId ? '0' : '-1'}">${escapeHtml(brand.name)}<span class="brand-check">${icon('check')}</span></button>`).join('');
 }
-export function renderUsbSteps(brand, completed = []) {
+export function renderUsbSteps(brand, completed = [], locale = 'zh-CN') {
+  const t = (key, values) => translate(locale, key, values);
+  const text = (key, values) => escapeHtml(t(key, values));
+  const path = (value, tap = '') => menuPath(value, tap, locale);
   const done = new Set(completed);
   const note = text => text ? `<p class="small-note">${escapeHtml(text)}</p>` : '';
   const step = (number, title, body, confirm) => `<section class="step ${done.has(number) ? 'done' : ''}" id="step-${number}" aria-labelledby="step-title-${number}"><div class="step-number" aria-hidden="true">${done.has(number) ? icon('check') : number}</div><div class="step-title"><h3 id="step-title-${number}">${escapeHtml(title)}</h3></div><div class="step-body">${body}</div><label class="step-confirm"><input type="checkbox" data-complete="${number}" ${done.has(number) ? 'checked' : ''}/><span>${escapeHtml(confirm)}</span></label></section>`;
-  const switches = brand.switches.map(item => `<div class="switch-row"><span class="switch-illustration ${item.off ? 'off' : ''}" aria-hidden="true"></span><div class="switch-content"><strong>${item.off ? '关闭' : '开启'}“${escapeHtml(item.name)}”</strong>${item.path ? menuPath(item.path) : ''}${item.why ? `<p>${escapeHtml(item.why)}</p>` : ''}</div></div>`).join('');
-  const checks = ['已开启开发者选项', '已设置 USB 调试及品牌所需开关', '已连接数据线并允许电脑调试'];
-  return step(1, '打开开发者选项', `${menuPath(brand.about, brand.tap)}<p>连续点按“${escapeHtml(brand.tap)}”7 次，直到提示已进入开发者模式。如果要求输入锁屏密码，请输入。</p>${note(brand.aboutNote)}`, '开发者选项已开启')
-    + step(2, '打开 USB 调试', `${menuPath(brand.dev)}<div class="switch-list">${switches}</div>${note(brand.note)}`, '上述开关已在手机上设置好')
-    + step(3, '连接手机，并允许这台电脑调试', `<p>用支持数据传输的 USB 线把手机连到电脑。解锁手机，弹出提示时勾选复选框，再点按“${escapeHtml(brand.allow)}”。</p><div class="authorization" role="img" aria-label="手机授权弹窗示意：允许 USB 调试，勾选始终允许后点按${escapeHtml(brand.allow)}"><div class="preview-label">手机上显示的提示 · 示意</div><h4>允许 USB 调试吗？</h4><div class="sketch-lines"><span></span><span></span></div><div class="sketch-checkbox"><span class="sketch-check">${icon('check')}</span>${escapeHtml(brand.always)}</div><div class="sketch-actions"><span>取消</span><span class="sketch-allow">${escapeHtml(brand.allow)}</span></div></div><button class="inline-help" data-help="prompt">手机没有弹出这个提示？</button>`, '我已在手机上允许这台电脑调试')
-    + step(4, '检查 USB 设置', `<p>核对下面的设置，再回到电脑上的调试工具或设备管理工具，确认手机可以正常使用。</p><div class="check-list">${checks.map((text, index) => `<div class="check-item ${done.has(index + 1) ? 'ready' : ''}">${icon(done.has(index + 1) ? 'check' : 'phone')}<span>${text}</span></div>`).join('')}</div><p class="small-note">勾选步骤仅记录你已完成的设置，实际连接状态以调试工具为准。</p>`, '我已确认 USB 设置完成');
+  const switches = brand.switches.map(item => `<div class="switch-row"><span class="switch-illustration ${item.off ? 'off' : ''}" aria-hidden="true"></span><div class="switch-content"><strong>${text(item.off ? 'switch.off' : 'switch.on', { name: item.name })}</strong>${item.path ? path(item.path) : ''}${item.why ? `<p>${escapeHtml(item.why)}</p>` : ''}</div></div>`).join('');
+  const checks = [1, 2, 3].map(number => t(`step.4.check${number}`));
+  return step(1, t('step.1.title'), `${path(brand.about, brand.tap)}<p>${text('step.1.body', { tap: brand.tap })}</p>${note(brand.aboutNote)}`, t('step.1.confirm'))
+    + step(2, t('step.2.title'), `${path(brand.dev)}<div class="switch-list">${switches}</div>${note(brand.note)}`, t('step.2.confirm'))
+    + step(3, t('step.3.title'), `<p>${text('step.3.body', { allow: brand.allow })}</p><div class="authorization" role="img" aria-label="${text('authorization.label', { allow: brand.allow })}"><div class="preview-label">${text('authorization.caption')}</div><h4>${text('authorization.title')}</h4><div class="sketch-lines"><span></span><span></span></div><div class="sketch-checkbox"><span class="sketch-check">${icon('check')}</span>${escapeHtml(brand.always)}</div><div class="sketch-actions"><span>${text('authorization.cancel')}</span><span class="sketch-allow">${escapeHtml(brand.allow)}</span></div></div><button class="inline-help" data-help="prompt">${text('step.3.help')}</button>`, t('step.3.confirm'))
+    + step(4, t('step.4.title'), `<p>${text('step.4.body')}</p><div class="check-list">${checks.map((value, index) => `<div class="check-item ${done.has(index + 1) ? 'ready' : ''}">${icon(done.has(index + 1) ? 'check' : 'phone')}<span>${escapeHtml(value)}</span></div>`).join('')}</div><p class="small-note">${text('step.4.note')}</p>`, t('step.4.confirm'));
 }

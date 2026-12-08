@@ -17,12 +17,23 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 进度按品牌保存在 localStorage，保留旧版本的 USB 进度。页面不检测或控制手机；完成勾选表示用户手动确认设置。
 
+支持简体中文、英文、西班牙语。默认按照浏览器的语言优先级选择，无法匹配时使用英文；可以在页面的语言菜单中手动选择或恢复“跟随浏览器”。语言偏好单独保存在 localStorage，切换语言不会重置品牌或步骤进度。
+
+- `dist/i18n.js`：界面翻译与浏览器语言匹配。
+- `dist/brands.en.js`、`dist/brands.es.js`：英文和西语的品牌说明。
+
 内容改编自 [DIYgod/pinky](https://github.com/DIYgod/pinky)，来源版本与改动见 [NOTICE](NOTICE)，原许可证见 [UPSTREAM-LICENSE](UPSTREAM-LICENSE)。
 
 修改 `index.template.html` 或上述源文件后重新生成单页：
 
 ```sh
 node build.mjs
+```
+
+运行翻译完整性和语言匹配检查：
+
+```sh
+npm test
 ```
 
 ## GitHub Pages

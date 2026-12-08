@@ -4,12 +4,12 @@ import { icon, renderBrandOptions, renderUsbSteps } from './dist/guide.js';
 
 const root = new URL('./', import.meta.url);
 const read = relative => readFile(new URL(relative, root), 'utf8');
-const [template, styles, dataSource, guideSource, appSource] = await Promise.all([
-  read('index.template.html'), read('dist/styles.css'), read('dist/brands.js'), read('dist/guide.js'), read('dist/app.js'),
+const [template, styles, dataSource, englishSource, spanishSource, i18nSource, guideSource, appSource] = await Promise.all([
+  read('index.template.html'), read('dist/styles.css'), read('dist/brands.js'), read('dist/brands.en.js'), read('dist/brands.es.js'), read('dist/i18n.js'), read('dist/guide.js'), read('dist/app.js'),
 ]);
 // Inline classic scripts also run when the delivered HTML is opened directly.
 const inline = source => source.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '');
-const script = `(() => {\n'use strict';\n${[dataSource, guideSource, appSource].map(inline).join('\n')}\n})();`.replace(/<\/script/gi, '<\\/script');
+const script = `(() => {\n'use strict';\n${[dataSource, englishSource, spanishSource, i18nSource, guideSource, appSource].map(inline).join('\n')}\n})();`.replace(/<\/script/gi, '<\\/script');
 const html = template
   .replace('%%STYLES%%', () => styles)
   .replace('%%BRANDS%%', () => renderBrandOptions(brands, 'samsung'))
